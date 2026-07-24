@@ -74,6 +74,7 @@
   --line-soft:rgba(10,36,64,.07);
   --hd-veil:rgba(250,251,253,.97);
   --hd-veil-blur:rgba(250,251,253,.82);
+  --cta-bg:#0a2440;            /* the contact panel is an always-dark island */
   --sans:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
   --serif:'Fraunces',Georgia,serif;
   --pad:clamp(20px,5vw,72px);
@@ -106,6 +107,7 @@
   --line-soft:rgba(230,240,251,.07);
   --hd-veil:rgba(7,26,46,.97);
   --hd-veil-blur:rgba(7,26,46,.80);
+  --cta-bg:#0c2947;           /* lifted slightly off the dark page so the island reads */
 }
 :root{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark}
@@ -406,7 +408,10 @@ html:not(.no-js) #load:not(.off) ~ .hd{opacity:0;visibility:hidden}
 .lang .ll{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.85rem;margin-top:2px}
 
 /* ══════════ CONTACT ══════════ */
-.cta{background:var(--ink);color:var(--white);border-radius:clamp(20px,3vw,34px);
+/* Fixed dark colours, never theme variables: the panel must stay navy with
+   light text in BOTH themes. Using --ink/--white here flipped it inverted in
+   dark mode — light panel with invisible white text. */
+.cta{background:var(--cta-bg);color:#fff;border-radius:clamp(20px,3vw,34px);
   padding:clamp(46px,7vw,100px) clamp(24px,5vw,70px);text-align:center;position:relative;overflow:hidden}
 .cta::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;
   background:radial-gradient(circle,rgba(107,167,221,.22),transparent 68%);top:-46%;left:50%;transform:translateX(-50%)}
@@ -416,12 +421,12 @@ html:not(.no-js) #load:not(.off) ~ .hd{opacity:0;visibility:hidden}
 .cta h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--celeste);letter-spacing:-.02em}
 .cta p{color:rgba(255,255,255,.62);max-width:48ch;margin:0 auto 40px;font-size:1.04rem}
 .cmail{display:inline-block;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,3.4vw,2.4rem);
-  color:var(--white);text-decoration:none;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.3);transition:.4s}
+  color:#fff;text-decoration:none;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.3);transition:.4s}
 .cmail:hover{color:var(--celeste);border-color:var(--celeste)}
 .csocial{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:38px}
 .csocial a{text-decoration:none;font-size:.76rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
-  padding:13px 26px;border-radius:100px;border:1px solid rgba(255,255,255,.24);color:var(--white);transition:.4s var(--ease)}
-.csocial a:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+  padding:13px 26px;border-radius:100px;border:1px solid rgba(255,255,255,.24);color:#fff;transition:.4s var(--ease)}
+.csocial a:hover{background:#fff;color:#0a2440;border-color:#fff}
 
 footer{padding-top:44px;padding-bottom:40px}
 .fbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
@@ -677,7 +682,7 @@ sub{font-size:.72em}
 .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .cf-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .cf-btn{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--ink);background:#fff;border:1px solid #fff;border-radius:100px;padding:14px 30px;cursor:pointer;
+  color:#0a2440;background:#fff;border:1px solid #fff;border-radius:100px;padding:14px 30px;cursor:pointer;
   transition:.3s var(--ease)}
 .cf-btn:hover:not(:disabled){background:var(--celeste);border-color:var(--celeste);color:#04223d;transform:translateY(-1px)}
 .cf-btn:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
