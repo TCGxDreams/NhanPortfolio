@@ -169,8 +169,10 @@ if(useLenis){
   lenis = new Lenis({ duration:1.05, smoothWheel:true, syncTouch:false });
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf) };
   requestAnimationFrame(raf);
-  /* the scroll-linked drivers listen on window scroll; Lenis emits its own */
-  lenis.on('scroll', () => dispatchEvent(new Event('scroll')));
+  /* No bridge to a synthetic native 'scroll' here: Lenis scrolls the real
+     window (it is not a virtual scroll), so native scroll events already fire
+     and the scroll-linked drivers pick them up. Re-dispatching one from inside
+     Lenis's own scroll callback re-entered Lenis and overflowed the stack. */
 }
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{
