@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Vũ Trọng Nhân — AI Researcher, Bioinformatics &amp; Drug Discovery</title>
+<meta name="description" content="Nguyễn Vũ Trọng Nhân — AI researcher working at the intersection of deep learning and molecular biology: lightweight Graph Neural Networks for protein–ligand binding site prediction.">
+<meta name="author" content="Nguyễn Vũ Trọng Nhân">
+<meta name="theme-color" content="#fafbfd">
+<meta name="color-scheme" content="light dark">
+
+<script>
+/* Resolve theme before first paint so there is no flash. URL wins (shareable),
+   otherwise follow the OS. No localStorage — §8 forbids it. */
+(function(){
+  var d=document.documentElement;
+  d.classList.remove('no-js');
+  var q=new URLSearchParams(location.search).get('theme');
+  var dark = q ? q==='dark'
+                : matchMedia('(prefers-color-scheme: dark)').matches;
+  d.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+
+<!-- TODO(deploy): og:url + canonical need the real domain before launch. -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nguyễn Vũ Trọng Nhân — AI Researcher">
+<meta property="og:description" content="Nguyễn Vũ Trọng Nhân — AI researcher working at the intersection of deep learning and molecular biology: lightweight Graph Neural Networks for protein–ligand binding site prediction.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nguyễn Vũ Trọng Nhân — AI Researcher, Bioinformatics and Computational Drug Discovery">
+<meta property="og:locale" content="en_US">
+<meta property="profile:first_name" content="Trọng Nhân">
+<meta property="profile:last_name" content="Nguyễn Vũ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nguyễn Vũ Trọng Nhân — AI Researcher">
+<meta name="twitter:description" content="Nguyễn Vũ Trọng Nhân — AI researcher working at the intersection of deep learning and molecular biology: lightweight Graph Neural Networks for protein–ligand binding site prediction.">
+<meta name="twitter:image" content="og.png">
+
+<link rel="preload" href="assets/fonts/BeVietnamPro-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/BeVietnamPro-800-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Fraunces-Italic-SoftWonk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=11">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nguyễn Vũ Trọng Nhân",
+  "alternateName": "Nguyen Vu Trong Nhan",
+  "jobTitle": "AI Researcher",
+  "description": "Nguyễn Vũ Trọng Nhân — AI researcher working at the intersection of deep learning and molecular biology: lightweight Graph Neural Networks for protein–ligand binding site prediction.",
+  "image": "og.png",
+  "email": "mailto:nhan100434@gmail.com",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ORCID",
+    "value": "0009-0000-3934-7536",
+    "url": "https://orcid.org/0009-0000-3934-7536"
+  },
+  "sameAs": [
+    "https://orcid.org/0009-0000-3934-7536",
+    "https://github.com/TCGxDreams",
+    "https://github.com/TCGxBill",
+    "https://doi.org/10.5281/zenodo.21358304",
+    "https://doi.org/10.5281/zenodo.21336292"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ho Chi Minh City",
+    "addressCountry": "VN"
+  },
+  "knowsAbout": [
+    "Graph Neural Networks", "Bioinformatics", "Computational Drug Discovery",
+    "Protein–Ligand Binding Site Prediction", "Deep Learning", "Molecular Genetics",
+    "AI for Education"
+  ],
+  "knowsLanguage": [
+    { "@type": "Language", "name": "Vietnamese" },
+    { "@type": "Language", "name": "English" },
+    { "@type": "Language", "name": "German" },
+    { "@type": "Language", "name": "French" }
+  ],
+  "alumniOf": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "High School for the Gifted, Vietnam National University – Ho Chi Minh City (PTNK)"
+    },
+    { "@type": "EducationalOrganization", "name": "Colette Secondary School" }
+  ],
+  "award": [
+    "Silver Medal — Vietnam National AI Championship (2025)",
+    "Bronze Medal — D4E83 Data Analysis Competition (2024)",
+    "First Place — World Robot Olympiad, National Championship Vietnam (2022)",
+    "Core Values Award — FIRST LEGO League International (2020)"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+
+<!-- ═══ LOADER ═══ -->
+<div id="load" aria-hidden="true">
+  <div class="lw">
+    <svg class="lsun" viewBox="0 0 120 120" id="sunA" aria-hidden="true" focusable="false"></svg>
+    <div class="lname">Nguyễn Vũ Trọng Nhân</div>
+    <div class="lnum" id="lnum">000</div>
+  </div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a href="#top" class="hd-brand"><svg viewBox="0 0 120 120" id="sunB" aria-hidden="true" focusable="false"></svg>N.V.&nbsp;<em>Trọng Nhân</em></a>
+    <nav class="hd-nav" id="hdnav" aria-label="Primary">
+      <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#awards" data-i18n="nav.awards">Awards</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#career" data-i18n="nav.career">Career</a>
+      <a href="#education" data-i18n="nav.education">Education</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="theme" id="themebtn" type="button" aria-label="Toggle dark mode">
+      <svg class="moon-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    </button>
+    <button class="langtoggle" id="langbtn" type="button" aria-label="Chuyển sang tiếng Việt">VI</button>
+    <button class="burg" id="burg" type="button" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<nav class="sheet" id="sheet" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="#research"><span data-i18n="sheet.research">Research</span> <span>01</span></a>
+  <a href="#awards"><span data-i18n="sheet.awards">Awards</span> <span>02</span></a>
+  <a href="#projects"><span data-i18n="sheet.projects">Projects</span> <span>03</span></a>
+  <a href="#skills"><span data-i18n="sheet.skills">Skills</span> <span>04</span></a>
+  <a href="#career"><span data-i18n="sheet.career">Career</span> <span>05</span></a>
+  <a href="#education"><span data-i18n="sheet.education">Education</span> <span>06</span></a>
+  <a href="#contact"><span data-i18n="sheet.contact">Contact</span> <span>07</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ═══ HERO ═══ -->
+<section class="hero shell" id="top">
+  <canvas id="gcanvas" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-top fade">
+    <span class="label" data-i18n="hero.kicker">Portfolio — Ho Chi Minh City</span>
+    <span class="label">MMXXVI</span>
+  </div>
+
+  <h1 class="hero-name" id="heroName">
+    <span class="mask"><span>Nguyễn Vũ</span></span>
+    <span class="mask"><span class="l2">Trọng Nhân</span></span>
+  </h1>
+
+  <div class="hero-grid">
+    <div class="fade">
+      <p class="hero-lede" data-i18n="hero.lede">AI researcher working where <b>deep learning</b> meets <b>molecular biology</b> — designing lightweight Graph Neural Networks for protein–ligand binding site prediction, and building AI tools that make science and education more accessible.</p>
+      <div class="scrollcue"><span class="ln"></span> <span data-i18n="hero.scroll">Scroll to explore</span></div>
+    </div>
+    <div class="hero-side fade">
+      <svg class="hero-emblem" viewBox="0 0 120 120" id="sunC" aria-hidden="true" focusable="false"></svg>
+      <div class="hero-acts">
+        <a href="#research" class="btn fill"><i></i><span data-i18n="btn.research">Research</span></a>
+        <a href="#contact" class="btn"><i></i><span data-i18n="btn.contact">Contact</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marq" aria-hidden="true">
+  <div class="track" id="track"></div>
+  <div class="track" id="track2"></div>
+</div>
+
+<!-- ═══ 01 RESEARCH ═══ -->
+<section class="sec shell" id="research">
+  <div class="shead fade">
+    <span class="sidx">01</span>
+    <div>
+      <h2 class="stitle" data-i18n="s1.title">Research &amp; <em>Publications</em></h2>
+      <p class="slead" data-i18n="s1.lead">Three independent papers, 2025–2026. One builds a lightweight model for drug discovery; two ask what a neural network has actually learned about a physical system.</p>
+    </div>
+  </div>
+
+  <div class="rgrid">
+    <div class="rmain fade">
+      <span class="rbadge" data-i18n="r.badge">Lead paper</span>
+      <h3 data-i18n="r.title">GGNN 2025 — A Lightweight Geometric Graph Neural Network for Protein–Ligand Binding Site Prediction</h3>
+      <div class="rmeta">
+        <span data-i18n="r.independent">Independent Research</span><span class="dot"></span>
+        <span data-i18n="r.when">December 2025</span><span class="dot"></span>
+        <span>VNUHCM High School for the Gifted</span><span class="dot"></span>
+        <span data-i18n="r.adv">Advisor: Nguyễn Trần Bảo Linh (PTNK)</span>
+      </div>
+      <p class="rabs" data-i18n="r.abs">State-of-the-art binding site predictors lean on protein language model embeddings or 3D voxelisation, which puts them out of reach without a GPU. GGNN 2025 reaches comparable accuracy with <b>276,097 trainable parameters</b> — roughly <b>36× smaller</b> — by pairing GATv2 attention with geometric edge encoding, and by attacking the 3.25% positive rate directly with a combined loss.</p>
+
+      <div class="rlist">
+        <div class="ritem">
+          <span class="rn">i.</span>
+          <div><h4 data-i18n="r.i1t">Architecture</h4><p data-i18n="r.i1b">GATv2 attention layers with geometric edge encoding, so spatial relationships between residues are represented explicitly rather than learned from scratch.</p></div>
+        </div>
+        <div class="ritem">
+          <span class="rn">ii.</span>
+          <div><h4 data-i18n="r.i2t">The class-imbalance problem</h4><p data-i18n="r.i2b">Binding residues are only 3.25% of the data. A combined loss, L = 0.3·L<sub>BCE</sub> + 0.7·L<sub>Dice</sub>, weights the objective toward the rare positive class.</p></div>
+        </div>
+        <div class="ritem">
+          <span class="rn">iii.</span>
+          <div><h4 data-i18n="r.i3t">Evaluation</h4><p data-i18n="r.i3b">Nine benchmarks, including cross-dataset transfer to COACH420 (AUC 0.852) and cryptic binding sites (AUC 0.855) that the model never saw in training.</p></div>
+        </div>
+        <div class="ritem">
+          <span class="rn">iv.</span>
+          <div><h4 data-i18n="r.i4t">Why the size matters</h4><p data-i18n="r.i4b">Inference takes 0.15 seconds per protein on a CPU, which puts genome-scale virtual screening within reach of labs without GPU budgets.</p></div>
+        </div>
+      </div>
+
+      <table class="rtab">
+        <caption data-i18n="r.tabcap">Reported results — GGNN 2025</caption>
+        <tbody>
+          <tr><th scope="row" data-i18n="r.t1">Trainable parameters</th><td>276,097</td></tr>
+          <tr><th scope="row" data-i18n="r.t2">AUC-ROC — combined test set (218,593 residues)</th><td>0.949</td></tr>
+          <tr><th scope="row" data-i18n="r.t3">AUC-ROC — scPDB druggable / Binding MOAD</th><td>0.941 / 0.980</td></tr>
+          <tr><th scope="row" data-i18n="r.t4">F1 / Matthews correlation</th><td>0.630 / 0.617</td></tr>
+          <tr><th scope="row" data-i18n="r.t5">Pocket-level success — Top-1 / Top-10</th><td>68.8% / 92.6%</td></tr>
+          <tr><th scope="row" data-i18n="r.t6">CPU inference per protein</th><td>0.15 s</td></tr>
+        </tbody>
+      </table>
+
+      <a class="rlink" href="https://github.com/TCGxBill/GGNN2025" target="_blank" rel="noopener">
+        <span data-i18n="r.code">Code &amp; pre-trained models</span> ↗</a>
+    </div>
+
+    <aside class="raside fade">
+      <h5 data-i18n="r.stack">Stack</h5>
+      <div class="chips">
+        <span class="chip">PyTorch</span><span class="chip">PyTorch Geometric</span><span class="chip">GATv2</span>
+        <span class="chip">Geometric Deep Learning</span><span class="chip">RDKit</span><span class="chip">BioPython</span>
+      </div>
+      <h5 data-i18n="r.ident">Identifiers</h5>
+      <div class="upc">
+        <div class="ut"><a href="https://orcid.org/0009-0000-3934-7536" target="_blank" rel="noopener">ORCID 0009-0000-3934-7536 ↗</a></div>
+      </div>
+      <h5 data-i18n="r.upcoming">Upcoming Presentations</h5>
+      <div class="upc">
+        <div class="ut" data-i18n="r.u1">Youth Science Conference — University of Science, VNU-HCM</div>
+        <div class="us" data-i18n="r.u1s">Upcoming 2026</div>
+      </div>
+      <div class="upc">
+        <div class="ut" data-i18n="r.u2">Asia-Pacific Student Research Conference</div>
+        <div class="us" data-i18n="r.u2s">Under Review</div>
+      </div>
+    </aside>
+  </div>
+
+      <figure class="dgwrap fade">
+        <svg class="dgram" viewBox="0 0 908 240" role="img" aria-labelledby="dgt dgd" preserveAspectRatio="xMidYMid meet"><title id="dgt">Model pipeline</title><desc id="dgd">Four stages: a molecular graph is built, a graph neural network passes messages between atoms, the node features are pooled into a single representation, and the model predicts which surface pocket is the ligand binding site.</desc><defs><marker id="dgar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs><text class="dg-num" x="8" y="30">01</text><text class="dg-num" x="246" y="30">02</text><text class="dg-num" x="484" y="30">03</text><text class="dg-num" x="722" y="30">04</text><g class="dg-p" style="--s:0"><line class="dg-edge" x1="60" y1="64" x2="120" y2="50"/><line class="dg-edge" x1="120" y1="50" x2="160" y2="96"/><line class="dg-edge" x1="60" y1="64" x2="96" y2="106"/><line class="dg-edge" x1="96" y1="106" x2="160" y2="96"/><line class="dg-edge" x1="96" y1="106" x2="46" y2="140"/><line class="dg-edge" x1="46" y1="140" x2="112" y2="168"/><line class="dg-edge" x1="112" y1="168" x2="166" y2="156"/><line class="dg-edge" x1="96" y1="106" x2="112" y2="168"/><line class="dg-edge" x1="160" y1="96" x2="134" y2="124"/><line class="dg-edge" x1="134" y1="124" x2="166" y2="156"/><line class="dg-edge" x1="120" y1="50" x2="134" y2="124"/><circle class="dg-node" cx="60" cy="64" r="5"/><circle class="dg-node" cx="120" cy="50" r="5"/><circle class="dg-node" cx="160" cy="96" r="5"/><circle class="dg-node" cx="96" cy="106" r="5"/><circle class="dg-node" cx="46" cy="140" r="5"/><circle class="dg-node" cx="112" cy="168" r="5"/><circle class="dg-node" cx="166" cy="156" r="5"/><circle class="dg-node" cx="134" cy="124" r="5"/></g><g class="dg-p" style="--s:1"><line class="dg-edge" x1="298" y1="64" x2="358" y2="50"/><line class="dg-edge" x1="358" y1="50" x2="398" y2="96"/><line class="dg-edge dg-edge-hi" x1="298" y1="64" x2="334" y2="106"/><line class="dg-edge dg-edge-hi" x1="334" y1="106" x2="398" y2="96"/><line class="dg-edge dg-edge-hi" x1="334" y1="106" x2="284" y2="140"/><line class="dg-edge" x1="284" y1="140" x2="350" y2="168"/><line class="dg-edge" x1="350" y1="168" x2="404" y2="156"/><line class="dg-edge dg-edge-hi" x1="334" y1="106" x2="350" y2="168"/><line class="dg-edge" x1="398" y1="96" x2="372" y2="124"/><line class="dg-edge" x1="372" y1="124" x2="404" y2="156"/><line class="dg-edge" x1="358" y1="50" x2="372" y2="124"/><line class="dg-arrow" x1="303.9" y1="70.8" x2="325.5" y2="96.1" marker-end="url(#dgar)"/><line class="dg-arrow" x1="389.1" y1="97.4" x2="346.8" y2="104.0" marker-end="url(#dgar)"/><line class="dg-arrow" x1="291.4" y1="134.9" x2="323.2" y2="113.3" marker-end="url(#dgar)"/><line class="dg-arrow" x1="347.8" y1="159.3" x2="337.2" y2="118.6" marker-end="url(#dgar)"/><circle class="dg-node" cx="298" cy="64" r="5"/><circle class="dg-node" cx="358" cy="50" r="5"/><circle class="dg-node" cx="398" cy="96" r="5"/><circle class="dg-node dg-node-hi" cx="334" cy="106" r="7"/><circle class="dg-node" cx="284" cy="140" r="5"/><circle class="dg-node" cx="350" cy="168" r="5"/><circle class="dg-node" cx="404" cy="156" r="5"/><circle class="dg-node" cx="372" cy="124" r="5"/></g><g class="dg-p" style="--s:2"><circle class="dg-node dg-fade" cx="536" cy="64" r="4"/><circle class="dg-node dg-fade" cx="596" cy="50" r="4"/><circle class="dg-node dg-fade" cx="636" cy="96" r="4"/><circle class="dg-node dg-fade" cx="572" cy="106" r="4"/><circle class="dg-node dg-fade" cx="522" cy="140" r="4"/><circle class="dg-node dg-fade" cx="588" cy="168" r="4"/><circle class="dg-node dg-fade" cx="642" cy="156" r="4"/><circle class="dg-node dg-fade" cx="610" cy="124" r="4"/><rect class="dg-bar" x="546" y="58" width="66" height="13" rx="3" style="--i:0"/><rect class="dg-bar" x="546" y="78" width="66" height="13" rx="3" style="--i:1"/><rect class="dg-bar" x="546" y="98" width="66" height="13" rx="3" style="--i:2"/><rect class="dg-bar" x="546" y="118" width="66" height="13" rx="3" style="--i:3"/><rect class="dg-bar" x="546" y="138" width="66" height="13" rx="3" style="--i:4"/><rect class="dg-bar" x="546" y="158" width="66" height="13" rx="3" style="--i:5"/></g><g class="dg-p" style="--s:3"><path class="dg-prot" d="M752 150 C740 92,784 44,826 52 C872 60,894 104,880 146 C868 184,792 196,752 150 Z"/><path class="dg-pocket" d="M800 92 C818 78,846 84,852 106 C856 124,836 138,818 132 C802 126,792 106,800 92 Z"/><circle class="dg-lig" cx="824" cy="110" r="7"/></g><g class="dg-flow"><line x1="202" y1="112" x2="232" y2="112"/><path d="M232 112 l-7 -4 v8 z"/></g><g class="dg-flow"><line x1="440" y1="112" x2="470" y2="112"/><path d="M470 112 l-7 -4 v8 z"/></g><g class="dg-flow"><line x1="678" y1="112" x2="708" y2="112"/><path d="M708 112 l-7 -4 v8 z"/></g><text class="dg-lab" x="101.0" y="226">Molecular graph</text><text class="dg-lab" x="339.0" y="226">Message passing</text><text class="dg-lab" x="577.0" y="226">Readout</text><text class="dg-lab" x="815.0" y="226">Binding site</text></svg>
+        <figcaption data-i18n="r.dg">From molecular graph to predicted binding site — the pipeline the lightweight GNN implements.</figcaption>
+      </figure>
+
+  <h3 class="sub2 papers-h fade"><span class="n">ii.</span> <span data-i18n="r.moreh">Machine-learning interpretability in physics</span></h3>
+  <div class="papers stag">
+    <article class="paper">
+      <div class="pmeta"><span data-i18n="pa1.when">July 2026</span><span class="dot"></span><span>CNN · Cosmology</span></div>
+      <h4 data-i18n="pa1.t">Cosmological Parameter Estimation from Density Fields via CNNs, and Interpreting Non-Gaussian Information</h4>
+      <p data-i18n="pa1.d">A CNN regresses the matter density Ω<sub>m</sub> and fluctuation amplitude σ<sub>8</sub> straight from 2D density maps. The contribution is methodological: Fourier phase randomisation, applied <b>in-distribution</b>, separates genuine non-Gaussian information from domain-shift error.</p>
+      <ul class="pfacts">
+        <li data-i18n="pa1.f1"><b>Clean non-Gaussian contribution:</b> 20.17% (Ω<sub>m</sub>) and 6.18% (σ<sub>8</sub>) of R², against a Gaussianised control.</li>
+        <li data-i18n="pa1.f2"><b>The correction matters:</b> naive cross-evaluation inflates that to over 95%, with R² collapsing to −10.09 under domain shift.</li>
+        <li data-i18n="pa1.f3"><b>Saliency:</b> the network watches dense clusters for σ<sub>8</sub>, and shifts to voids once phase structure is destroyed.</li>
+        <li data-i18n="pa1.f4"><b>Data:</b> CAMELS Multifield Dataset — 15,000 N-body maps at 256×256.</li>
+      </ul>
+      <div class="plinks">
+        <a href="https://doi.org/10.5281/zenodo.21358304" target="_blank" rel="noopener">DOI ↗</a>
+        <a href="https://github.com/TCGxDreams/CosmoParameterCNN" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="pmeta"><span data-i18n="pa2.when">July 2026</span><span class="dot"></span><span>CNN · Statistical physics</span></div>
+      <h4 data-i18n="pa2.t">Phase Transition Analysis of the 2D Ising Model via CNNs and Machine-Learning Interpretability</h4>
+      <p data-i18n="pa2.d">A CNN with global average pooling classifies spin configurations as ordered or disordered — trained on a 32×32 lattice and tested directly on 64×64 with no retraining, to see whether what it learned actually transfers.</p>
+      <ul class="pfacts">
+        <li data-i18n="pa2.f1"><b>Accuracy improves with scale:</b> 96.35% ± 0.11% at L=32, rising to 97.45% ± 0.24% at L=64 without retraining.</li>
+        <li data-i18n="pa2.f2"><b>Critical temperature:</b> estimates of 2.2949 ± 0.0019 and 2.2455 ± 0.0035 bracket Onsager's exact 2.2692 within 1%.</li>
+        <li data-i18n="pa2.f3"><b>Not just magnetisation:</b> Spearman ρ falls from −0.95 to −0.88 while the gap over logistic regression widens (97.45% vs 93.90%) — evidence the CNN leans on local spatial correlations.</li>
+        <li data-i18n="pa2.f4"><b>Saliency:</b> attention concentrates on the boundaries of fluctuating spin domains near the transition.</li>
+      </ul>
+      <div class="plinks">
+        <a href="https://doi.org/10.5281/zenodo.21336292" target="_blank" rel="noopener">DOI ↗</a>
+        <a href="https://github.com/TCGxDreams/Ising2DPhaseCNN" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══ 02 AWARDS ═══ -->
+<section class="sec shell" id="awards">
+  <div class="shead fade">
+    <span class="sidx">02</span>
+    <div>
+      <h2 class="stitle" data-i18n="s2.title">Honours &amp; <em>Awards</em></h2>
+      <p class="slead" data-i18n="s2.lead">Recognised on the national and international stage.</p>
+    </div>
+  </div>
+
+  <div class="stag">
+    <div class="arow">
+      <span class="bgf"></span>
+      <span class="arank">II</span>
+      <div>
+        <div class="atitle" data-i18n="a1.t">Silver Medal — Vietnam National AI Championship</div>
+        <div class="adesc"><div><p data-i18n="a1.d">National AI championship organised by Vietnam National University. Excellence in machine-learning problem-solving and AI implementation.</p></div></div>
+      </div>
+      <span class="ayear">2025</span>
+    </div>
+    <div class="arow">
+      <span class="bgf"></span>
+      <span class="arank">III</span>
+      <div>
+        <div class="atitle" data-i18n="a2.t">Bronze Medal — D4E83 Data Analysis Competition</div>
+        <div class="adesc"><div><p data-i18n="a2.d">City-level data analysis competition, Ho Chi Minh City.</p></div></div>
+      </div>
+      <span class="ayear">2024</span>
+    </div>
+    <div class="arow">
+      <span class="bgf"></span>
+      <span class="arank">I</span>
+      <div>
+        <div class="atitle" data-i18n="a3.t">First Place — World Robot Olympiad, National Championship Vietnam</div>
+        <div class="adesc"><div><p data-i18n="a3.d">Designed autonomous robot systems using computer vision and algorithmic control; led the team to a national championship.</p></div></div>
+      </div>
+      <span class="ayear">2022</span>
+    </div>
+    <div class="arow">
+      <span class="bgf"></span>
+      <span class="arank">★</span>
+      <div>
+        <div class="atitle" data-i18n="a4.t">Core Values Award — FIRST LEGO League International</div>
+        <div class="adesc"><div><p data-i18n="a4.d">Recognised for exceptional teamwork and innovation in robotics.</p></div></div>
+      </div>
+      <span class="ayear">2020</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 PROJECTS ═══ -->
+<section class="sec shell" id="projects">
+  <div class="shead fade">
+    <span class="sidx">03</span>
+    <div>
+      <h2 class="stitle" data-i18n="s3.title">Selected <em>Projects</em></h2>
+      <p class="slead" data-i18n="s3.lead">Shipped and open-source — from a bioinformatics suite to an AI video pipeline.</p>
+    </div>
+  </div>
+  <div class="pgrid stag">
+
+    <article class="pcard">
+      <span class="pnum">i.</span>
+      <h3 data-i18n="p1.t">BioGenesis — Bioinformatics Suite</h3>
+      <div class="porg" data-i18n="p1.o">Independent · Zenodo DOI 10.5281/zenodo.18061054</div>
+      <p data-i18n="p1.a">A browser-based suite for DNA, RNA and protein analysis, with 3Dmol.js molecular visualisation and AI-powered binding-site prediction — the applied companion to the GGNN research.</p>
+      <p data-i18n="p1.b">Vanilla JavaScript + Vite; core analysis runs entirely client-side, no backend.</p>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">Vite</span><span class="chip">3Dmol.js</span><span class="chip">Bioinformatics</span></div>
+      <div class="plinks">
+        <a href="https://biogenesis-gules.vercel.app" target="_blank" rel="noopener" data-i18n="p.demo">Live demo ↗</a>
+        <a href="https://github.com/TCGxBill/BioGenesis" target="_blank" rel="noopener" data-i18n="p.code">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="pcard">
+      <span class="pnum">ii.</span>
+      <h3 data-i18n="p2.t">Những Con Đường Vô Hình — Vietnamese History Platform</h3>
+      <div class="porg" data-i18n="p2.o">Independent · 2024 – Present</div>
+      <p data-i18n="p2.a">An interactive storytelling site on Vietnam's transport heritage — from the Củ Chi tunnels and the Trường Sơn route to the metro and highways of today.</p>
+      <p data-i18n="p2.b">Built with React 19 and TypeScript; self-paced, scroll-driven narrative.</p>
+      <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Storytelling</span></div>
+      <div class="plinks">
+        <a href="https://roadtothefuture-ptnk.vercel.app" target="_blank" rel="noopener" data-i18n="p.demo">Live demo ↗</a>
+        <a href="https://github.com/TCGxDreams/RoadtothefuturePTNK" target="_blank" rel="noopener" data-i18n="p.code">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="pcard">
+      <span class="pnum">iii.</span>
+      <h3 data-i18n="p3.t">Manim AI Studio — Text-to-Video for Maths</h3>
+      <div class="porg" data-i18n="p3.o">The Noders AI Club, PTNK · 2024 – Present</div>
+      <p data-i18n="p3.a">An automated pipeline that turns a topic into a finished lesson: Gemini writes the script, Manim renders 3Blue1Brown-style animation, a QA agent auto-repairs broken code, and TTS + FFmpeg add narration.</p>
+      <p data-i18n="p3.b">Bilingual voiceover (EN / VI); built to lower the cost of producing accessible learning material.</p>
+      <div class="chips"><span class="chip">Manim</span><span class="chip">Gemini</span><span class="chip">Python</span><span class="chip">React</span></div>
+      <div class="plinks">
+        <a href="https://github.com/TCGxDreams/Manim-Video-test" target="_blank" rel="noopener" data-i18n="p.code">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="pcard">
+      <span class="pnum">iv.</span>
+      <h3 data-i18n="p4.t">flowist. — Weekly Planner PWA</h3>
+      <div class="porg" data-i18n="p4.o">Independent · 2025</div>
+      <p data-i18n="p4.a">A minimalist weekly planner and productivity hub: interactive scheduling, daily notes, and a 52-week activity heatmap with completion analytics.</p>
+      <p data-i18n="p4.b">Installable Progressive Web App, responsive across mobile, tablet and desktop.</p>
+      <div class="chips"><span class="chip">PWA</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Data Viz</span></div>
+      <div class="plinks">
+        <a href="https://flowist-two.vercel.app" target="_blank" rel="noopener" data-i18n="p.demo">Live demo ↗</a>
+        <a href="https://github.com/TCGxDreams/flowist." target="_blank" rel="noopener" data-i18n="p.code">Code ↗</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ═══ 04 SKILLS ═══ -->
+<section class="sec shell" id="skills">
+  <div class="shead fade">
+    <span class="sidx">04</span>
+    <div><h2 class="stitle" data-i18n="s4.title">The <em>Toolkit</em></h2></div>
+  </div>
+  <figure class="sgwrap fade">
+    <svg class="skillgraph" viewBox="0 -34 1120 668" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><line class="sg-e sg-bridge" data-a="0" data-b="1" x1="560.0" y1="286.0" x2="163.0" y2="181.5"/><line class="sg-e sg-bridge" data-a="0" data-b="14" x1="560.0" y1="286.0" x2="365.0" y2="417.9"/><line class="sg-e" data-a="0" data-b="15" x1="560.0" y1="286.0" x2="364.4" y2="488.9"/><line class="sg-e" data-a="0" data-b="9" x1="560.0" y1="286.0" x2="757.0" y2="182.1"/><line class="sg-e" data-a="0" data-b="10" x1="560.0" y1="286.0" x2="770.7" y2="97.9"/><line class="sg-e" data-a="0" data-b="5" x1="560.0" y1="286.0" x2="293.2" y2="64.8"/><line class="sg-e" data-a="0" data-b="24" x1="560.0" y1="286.0" x2="856.0" y2="538.0"/><line class="sg-e" data-a="0" data-b="25" x1="560.0" y1="286.0" x2="798.6" y2="557.6"/><line class="sg-e" data-a="0" data-b="26" x1="560.0" y1="286.0" x2="787.8" y2="482.5"/><line class="sg-e" data-a="0" data-b="27" x1="560.0" y1="286.0" x2="738.2" y2="467.9"/><line class="sg-e" data-a="0" data-b="28" x1="560.0" y1="286.0" x2="693.6" y2="426.8"/><line class="sg-e" data-a="0" data-b="23" x1="560.0" y1="286.0" x2="892.4" y2="501.4"/><line class="sg-e" data-a="0" data-b="20" x1="560.0" y1="286.0" x2="959.0" y2="418.5"/><line class="sg-e" data-a="0" data-b="21" x1="560.0" y1="286.0" x2="973.8" y2="467.9"/><line class="sg-e" data-a="0" data-b="22" x1="560.0" y1="286.0" x2="963.6" y2="527.8"/><line class="sg-e" data-a="1" data-b="2" x1="163.0" y1="181.5" x2="151.7" y2="126.1"/><line class="sg-e" data-a="1" data-b="4" x1="163.0" y1="181.5" x2="244.9" y2="94.2"/><line class="sg-e" data-a="1" data-b="6" x1="163.0" y1="181.5" x2="360.4" y2="61.9"/><line class="sg-e" data-a="1" data-b="7" x1="163.0" y1="181.5" x2="354.7" y2="141.8"/><line class="sg-e" data-a="1" data-b="8" x1="163.0" y1="181.5" x2="398.7" y2="177.4"/><line class="sg-e" data-a="4" data-b="5" x1="244.9" y1="94.2" x2="293.2" y2="64.8"/><line class="sg-e" data-a="2" data-b="3" x1="151.7" y1="126.1" x2="171.6" y2="61.9"/><line class="sg-e" data-a="3" data-b="11" x1="171.6" y1="61.9" x2="856.0" y2="36.0"/><line class="sg-e sg-bridge" data-a="3" data-b="13" x1="171.6" y1="61.9" x2="984.7" y2="177.9"/><line class="sg-e" data-a="9" data-b="11" x1="757.0" y1="182.1" x2="856.0" y2="36.0"/><line class="sg-e" data-a="10" data-b="12" x1="770.7" y1="97.9" x2="921.6" y2="120.5"/><line class="sg-e" data-a="12" data-b="13" x1="921.6" y1="120.5" x2="984.7" y2="177.9"/><line class="sg-e" data-a="14" data-b="16" x1="365.0" y1="417.9" x2="311.2" y2="557.5"/><line class="sg-e" data-a="14" data-b="17" x1="365.0" y1="417.9" x2="237.8" y2="499.9"/><line class="sg-e" data-a="14" data-b="19" x1="365.0" y1="417.9" x2="107.6" y2="426.3"/><line class="sg-e" data-a="15" data-b="18" x1="364.4" y1="488.9" x2="167.6" y2="488.9"/><line class="sg-e" data-a="16" data-b="18" x1="311.2" y1="557.5" x2="167.6" y2="488.9"/><line class="sg-e" data-a="23" data-b="17" x1="892.4" y1="501.4" x2="237.8" y2="499.9"/><g class="sg-n sg-hub" data-i="0"><circle cx="560.0" cy="286.0" r="13"/><text x="560.0" y="315.0">Python</text></g><g class="sg-n sg-hub" data-i="1"><circle cx="163.0" cy="181.5" r="7.5"/><text x="163.0" y="165.0">PyTorch</text></g><g class="sg-n" data-i="2"><circle cx="151.7" cy="126.1" r="5"/><text x="151.7" y="112.1">PyTorch Geometric</text></g><g class="sg-n sg-hub" data-i="3"><circle cx="171.6" cy="61.9" r="7.5"/><text x="171.6" y="45.4">Graph Neural Networks</text></g><g class="sg-n" data-i="4"><circle cx="244.9" cy="94.2" r="5"/><text x="244.9" y="80.2">Deep Learning</text></g><g class="sg-n" data-i="5"><circle cx="293.2" cy="64.8" r="5"/><text x="293.2" y="50.8">Scikit-learn</text></g><g class="sg-n" data-i="6"><circle cx="360.4" cy="61.9" r="5"/><text x="360.4" y="47.9">Computer Vision</text></g><g class="sg-n" data-i="7"><circle cx="354.7" cy="141.8" r="5"/><text x="354.7" y="127.8">NLP</text></g><g class="sg-n" data-i="8"><circle cx="398.7" cy="177.4" r="5"/><text x="398.7" y="163.4">Generative AI</text></g><g class="sg-n" data-i="9"><circle cx="757.0" cy="182.1" r="5"/><text x="757.0" y="168.1">RDKit</text></g><g class="sg-n" data-i="10"><circle cx="770.7" cy="97.9" r="5"/><text x="770.7" y="83.9">BioPython</text></g><g class="sg-n" data-i="11"><circle cx="856.0" cy="36.0" r="5"/><text x="856.0" y="22.0">Molecular Featurization</text></g><g class="sg-n" data-i="12"><circle cx="921.6" cy="120.5" r="5"/><text x="921.6" y="106.5">Protein Structure Analysis</text></g><g class="sg-n sg-hub" data-i="13"><circle cx="984.7" cy="177.9" r="7.5"/><text x="984.7" y="161.4">Binding Site Prediction</text></g><g class="sg-n sg-hub" data-i="14"><circle cx="365.0" cy="417.9" r="7.5"/><text x="365.0" y="441.4">Pandas</text></g><g class="sg-n" data-i="15"><circle cx="364.4" cy="488.9" r="5"/><text x="364.4" y="509.9">NumPy</text></g><g class="sg-n" data-i="16"><circle cx="311.2" cy="557.5" r="5"/><text x="311.2" y="578.5">Data Analysis</text></g><g class="sg-n" data-i="17"><circle cx="237.8" cy="499.9" r="5"/><text x="237.8" y="520.9">ETL Pipelines</text></g><g class="sg-n" data-i="18"><circle cx="167.6" cy="488.9" r="5"/><text x="167.6" y="509.9">Statistical Methods</text></g><g class="sg-n" data-i="19"><circle cx="107.6" cy="426.3" r="5"/><text x="107.6" y="447.3">Visualization</text></g><g class="sg-n" data-i="20"><circle cx="959.0" cy="418.5" r="5"/><text x="959.0" y="439.5">C++</text></g><g class="sg-n" data-i="21"><circle cx="973.8" cy="467.9" r="5"/><text x="973.8" y="488.9">JavaScript</text></g><g class="sg-n" data-i="22"><circle cx="963.6" cy="527.8" r="5"/><text x="963.6" y="548.8">Java</text></g><g class="sg-n" data-i="23"><circle cx="892.4" cy="501.4" r="5"/><text x="892.4" y="522.4">SQL</text></g><g class="sg-n" data-i="24"><circle cx="856.0" cy="538.0" r="5"/><text x="856.0" y="559.0">Git</text></g><g class="sg-n" data-i="25"><circle cx="798.6" cy="557.6" r="5"/><text x="798.6" y="578.6">Linux</text></g><g class="sg-n" data-i="26"><circle cx="787.8" cy="482.5" r="5"/><text x="787.8" y="503.5">Jupyter</text></g><g class="sg-n" data-i="27"><circle cx="738.2" cy="467.9" r="5"/><text x="738.2" y="488.9">VS Code</text></g><g class="sg-n" data-i="28"><circle cx="693.6" cy="426.8" r="5"/><text x="693.6" y="447.8">Google Colab</text></g><text class="sg-cl" x="266" y="30">AI &amp; MACHINE LEARNING</text><text class="sg-cl" x="856" y="30">BIOINFORMATICS</text><text class="sg-cl" x="266" y="584">DATA SCIENCE</text><text class="sg-cl" x="856" y="584">PROGRAMMING &amp; TOOLS</text></svg>
+    <figcaption data-i18n="s4.cap">Python is the substrate; the graph-learning chain is what bridges the AI cluster into the bioinformatics one. The full list follows.</figcaption>
+  </figure>
+
+  <div class="kgrid stag">
+    <div class="kcol">
+      <h3 class="kcol-t"><span class="n">i.</span> <span data-i18n="k1">AI &amp; Machine Learning</span></h3>
+      <div class="krow">
+        <span class="ktag">PyTorch</span><span class="ktag">PyTorch Geometric</span><span class="ktag">Graph Neural Networks</span>
+        <span class="ktag">Deep Learning</span><span class="ktag">Scikit-learn</span><span class="ktag">Computer Vision</span>
+        <span class="ktag">NLP</span><span class="ktag">Generative AI</span>
+      </div>
+    </div>
+    <div class="kcol">
+      <h3 class="kcol-t"><span class="n">ii.</span> <span data-i18n="k2">Bioinformatics</span></h3>
+      <div class="krow">
+        <span class="ktag">RDKit</span><span class="ktag">BioPython</span><span class="ktag">Molecular Featurization</span>
+        <span class="ktag">Protein Structure Analysis</span><span class="ktag">Binding Site Prediction</span>
+      </div>
+    </div>
+    <div class="kcol">
+      <h3 class="kcol-t"><span class="n">iii.</span> <span data-i18n="k3">Data Science</span></h3>
+      <div class="krow">
+        <span class="ktag">Pandas</span><span class="ktag">NumPy</span><span class="ktag">Data Analysis</span>
+        <span class="ktag">ETL Pipelines</span><span class="ktag">Statistical Methods</span><span class="ktag">Visualization</span>
+      </div>
+    </div>
+    <div class="kcol">
+      <h3 class="kcol-t"><span class="n">iv.</span> <span data-i18n="k4">Programming &amp; Tools</span></h3>
+      <div class="krow">
+        <span class="ktag">Python</span><span class="ktag">C++</span><span class="ktag">JavaScript</span><span class="ktag">Java</span>
+        <span class="ktag">SQL</span><span class="ktag">Git</span><span class="ktag">Linux</span><span class="ktag">Jupyter</span>
+        <span class="ktag">VS Code</span><span class="ktag">Google Colab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 CAREER ═══ -->
+<section class="sec shell" id="career">
+  <div class="shead fade">
+    <span class="sidx">05</span>
+    <div><h2 class="stitle" data-i18n="s5.title">Experience &amp; <em>Leadership</em></h2></div>
+  </div>
+  <div class="two">
+    <div class="fade">
+      <h3 class="sub2"><span class="n">i.</span> <span data-i18n="c.exp">Professional Experience</span></h3>
+      <div class="tl">
+        <div class="ent">
+          <div class="ewhen" data-i18n="e1.w">Aug 2024 – Dec 2024</div>
+          <h4 data-i18n="e1.t">Data Analyst &amp; Data Engineering Intern</h4>
+          <div class="eorg">MindX Technology · Ho Chi Minh City</div>
+          <ul>
+            <li data-i18n="e1.b1"><b>Data analysis —</b> EDA on large-scale educational datasets using Python and statistical methods.</li>
+            <li data-i18n="e1.b2"><b>Data engineering —</b> Built ETL pipelines for data processing and analytics infrastructure.</li>
+            <li data-i18n="e1.b3"><b>ML application —</b> Predictive analytics for student performance forecasting.</li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="ewhen" data-i18n="e2.w">Aug 2019 – Jun 2024</div>
+          <h4 data-i18n="e2.t">Programming Team Member</h4>
+          <div class="eorg">MindX Technology · Ho Chi Minh City</div>
+          <ul>
+            <li data-i18n="e2.b1">Primary coder for the <b>UNISWAP project (2022)</b> — full-stack web application.</li>
+            <li data-i18n="e2.b2">Core team member for <b>WRO and FLL</b> robotics competitions (2021–2023).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="fade">
+      <h3 class="sub2"><span class="n">ii.</span> <span data-i18n="c.lead">Leadership &amp; Community</span></h3>
+      <div class="tl">
+        <div class="ent">
+          <div class="ewhen" data-i18n="e3.w">2024 – Present</div>
+          <h4 data-i18n="e3.t">Co-Founder — The Noders</h4>
+          <div class="eorg" data-i18n="e3.o">First AI Club at PTNK</div>
+          <ul>
+            <li data-i18n="e3.b1">Established the first student-led AI club at one of Vietnam's top high schools.</li>
+            <li data-i18n="e3.b2">Designed and hosted AI competitions modelled after national and international championships.</li>
+            <li data-i18n="e3.b3">Built an inclusive community bridging theory and practical AI.</li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="ewhen" data-i18n="e4.w">2024 – 2025</div>
+          <h4 data-i18n="e4.t">Co-Founder — Kinh Thương Huấn Nghiệp Hội</h4>
+          <div class="eorg" data-i18n="e4.o">Student Organization, PTNK</div>
+          <ul><li data-i18n="e4.b1">Founded a student organisation promoting entrepreneurship and business literacy.</li></ul>
+        </div>
+        <div class="ent">
+          <div class="ewhen" data-i18n="e5.w">May 2022 – May 2024</div>
+          <h4 data-i18n="e5.t">Robotics Programming Instructor</h4>
+          <div class="eorg" data-i18n="e5.o">THPT Chuyên Lê Hồng Phong</div>
+          <ul><li data-i18n="e5.b1">Designed a robotics and AI programming curriculum for high-school students.</li></ul>
+        </div>
+        <div class="ent">
+          <div class="ewhen" data-i18n="e6.w">2024</div>
+          <h4 data-i18n="e6.t">Science Communication — PiiSE</h4>
+          <div class="eorg" data-i18n="e6.o">PTNK Scientific Publication Initiative</div>
+          <ul><li data-i18n="e6.b1">Provided technical review on student research publications.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 EDUCATION ═══ -->
+<section class="sec shell" id="education">
+  <div class="shead fade">
+    <span class="sidx">06</span>
+    <div><h2 class="stitle" data-i18n="s6.title">Education &amp; <em>Certifications</em></h2></div>
+  </div>
+  <div class="two">
+    <div class="fade">
+      <h3 class="sub2"><span class="n">i.</span> <span data-i18n="edu.h">Education</span></h3>
+      <div class="tl">
+        <div class="ent">
+          <div class="ewhen" data-i18n="e7.w">Aug 2023 – Jun 2026</div>
+          <h4 data-i18n="e7.t">High School for the Gifted, VNU–HCM (PTNK)</h4>
+          <div class="eorg" data-i18n="e7.o">Specialised Track: Biology (Lớp Chuyên Sinh) · Ho Chi Minh City</div>
+          <ul>
+            <li data-i18n="e7.b1"><b>Biology focus:</b> Molecular, Classical &amp; Population Genetics, Ecology.</li>
+            <li data-i18n="e7.b2"><b>Self-directed AI studies:</b> Calculus, Linear Algebra &amp; Computer Science.</li>
+            <li data-i18n="e7.b3"><b>Graduated June 2026, Highest Honours — GPA 9.3+/10.0.</b></li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="ewhen" data-i18n="e8.w">Aug 2019 – May 2023</div>
+          <h4 data-i18n="e8.t">Colette Secondary School</h4>
+          <div class="eorg" data-i18n="e8.o">Ho Chi Minh City</div>
+          <ul>
+            <li data-i18n="e8.b1"><b>GPA 9.0+/10.0</b> — graduated with Highest Honours.</li>
+            <li data-i18n="e8.b2">District-level Outstanding Student Awards in Informatics and Biology.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="sub2" style="margin-top:44px"><span class="n">iii.</span> <span data-i18n="lang.h">Languages</span></h3>
+      <div class="langs">
+        <div class="lang"><div class="ln" data-i18n="l1">Vietnamese</div><div class="ll" data-i18n="l1v">Native</div></div>
+        <div class="lang"><div class="ln" data-i18n="l2">English</div><div class="ll" data-i18n="l2v">Proficient</div></div>
+        <div class="lang"><div class="ln" data-i18n="l3">German</div><div class="ll" data-i18n="l3v">Elementary</div></div>
+        <div class="lang"><div class="ln" data-i18n="l4">French</div><div class="ll" data-i18n="l4v">Elementary</div></div>
+      </div>
+    </div>
+    <div class="fade">
+      <h3 class="sub2"><span class="n">ii.</span> <span data-i18n="cert.h">AI &amp; Technical Certifications</span></h3>
+      <div class="certs">
+        <div class="cert"><span class="cn">i.</span><div><div class="cname">Generative AI Course</div><div class="cby">Instructor: Luong Minh Thang, Google DeepMind</div></div></div>
+        <div class="cert"><span class="cn">ii.</span><div><div class="cname">GenAI Summer School</div><div class="cby">HCMC University of Technology (Bách Khoa)</div></div></div>
+        <div class="cert"><span class="cn">iii.</span><div><div class="cname">AI Summer Bootcamp: Computer Vision &amp; NLP</div><div class="cby">Pima &amp; VIASM</div></div></div>
+        <div class="cert"><span class="cn">iv.</span><div><div class="cname">Interdisciplinary Science: AI &amp; Healthcare</div><div class="cby">University of Science, VNU-HCM</div></div></div>
+        <div class="cert"><span class="cn">v.</span><div><div class="cname">Interdisciplinary Science: Sustainable Development</div><div class="cby">VNU-HCM Innovation Center</div></div></div>
+        <div class="cert"><span class="cn">vi.</span><div><div class="cname">Full-Stack Development &amp; Data Analyst</div><div class="cby">MindX Technology</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 CONTACT ═══ -->
+<section class="sec shell" id="contact">
+  <div class="cta fade">
+    <svg class="csun" viewBox="0 0 120 120" id="sunD" aria-hidden="true" focusable="false"></svg>
+    <h2 data-i18n="cta.h">Let's build the <em>future of AI</em> for science</h2>
+    <p data-i18n="cta.p">Open to research collaboration, mentorship, and opportunities in bioinformatics &amp; AI.</p>
+
+    <form class="cform" id="cform" novalidate>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label for="cf-name" data-i18n="cf.name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+        </div>
+        <div class="cf-field">
+          <label for="cf-email" data-i18n="cf.email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160" />
+        </div>
+      </div>
+      <div class="cf-field">
+        <label for="cf-msg" data-i18n="cf.msg">Message</label>
+        <textarea id="cf-msg" name="message" rows="4" required maxlength="3000"></textarea>
+      </div>
+      <!-- honeypot: hidden from humans, bots fill it and get silently dropped -->
+      <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="cf-hp" />
+      <div class="cf-foot">
+        <button type="submit" class="cf-btn" id="cf-btn">
+          <span data-i18n="cf.send">Send message</span>
+        </button>
+        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="cf-or"><span data-i18n="cf.or">or reach me directly</span></div>
+    <a href="mailto:nhan100434@gmail.com" class="cmail">nhan100434@gmail.com</a>
+    <div class="csocial">
+      <a href="https://orcid.org/0009-0000-3934-7536" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://github.com/TCGxDreams" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.21358304" target="_blank" rel="noopener">Zenodo</a>
+    </div>
+  </div>
+</section>
+
+<footer class="shell">
+  <div class="fbar">
+    <span class="fn">Nguyễn Vũ Trọng Nhân</span>
+    <span data-i18n="f.role">AI Researcher · Bioinformatics &amp; Computational Drug Discovery</span>
+    <span data-i18n="f.copy">© 2026 — Ho Chi Minh City</span>
+  </div>
+</footer>
+
+
+<script type="module" src="assets/js/main.js?v=11"></script>
+</body>
+</html>

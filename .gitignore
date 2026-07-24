@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Claude Code local settings (machine-specific, not for the repo)
+.claude/
+
+# Logs & temp
+*.log
+node_modules/
+.cache/

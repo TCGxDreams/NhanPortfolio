@@ -1,0 +1,691 @@
+/* ═══════════ SELF-HOSTED FONTS ═══════════
+   Be Vietnam Pro: weights 400/600/800, split by subset so a page that never
+   uses latin-ext never downloads it. Fraunces: single variable file with the
+   SOFT + WONK axes preserved (wght/opsz instanced out to fit the size budget).
+   ═══════════════════════════════════════ */
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/BeVietnamPro-400-vietnamese.woff2') format('woff2');
+  unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/BeVietnamPro-400-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/BeVietnamPro-400-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;
+  src:url('../fonts/BeVietnamPro-600-vietnamese.woff2') format('woff2');
+  unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;
+  src:url('../fonts/BeVietnamPro-600-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;
+  src:url('../fonts/BeVietnamPro-600-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;
+  src:url('../fonts/BeVietnamPro-800-vietnamese.woff2') format('woff2');
+  unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;
+  src:url('../fonts/BeVietnamPro-800-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;
+  src:url('../fonts/BeVietnamPro-800-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;
+  src:url('../fonts/Fraunces-Italic-SoftWonk.woff2') format('woff2');
+}
+
+:root{
+  --bg:#fafbfd;
+  --bg-2:#eef4fa;
+  --bg-3:#e2edf7;
+  --white:#ffffff;
+  --ink:#0a2440;
+  --ink-2:#2c4c6e;
+  --ink-soft:#48688a;
+  --ink-faint:#5c7690;   /* 4.56:1 on --bg (was #8ba3ba = 2.6:1, failed WCAG AA) */
+  --celeste:#6ba7dd;
+  --celeste-deep:#3d7ab5;      /* large text, fills, borders */
+  --celeste-ink:#36699e;       /* small text: 5.5:1 on --bg, 5.1:1 on --celeste-wash.
+                                  celeste-deep is only 4.36:1 and fails AA under 18px. */
+  --celeste-pale:#c6dff3;
+  --celeste-wash:#eaf3fb;
+  --gold:#b8912f;
+  --gold-pale:#e8dcbc;
+  --line:rgba(10,36,64,.13);
+  --line-soft:rgba(10,36,64,.07);
+  --hd-veil:rgba(250,251,253,.97);
+  --hd-veil-blur:rgba(250,251,253,.82);
+  --sans:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --pad:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.19,1,.22,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+}
+
+/* ═══════════ DARK THEME ═══════════
+   Same celeste/gold family (§2.1) on a deep navy ground — the emblem and hero
+   canvas read those hues unchanged, so they need no per-theme code. Only the
+   surfaces and text invert. Contrast is held above WCAG AA: --ink-faint here is
+   #9db4c9 (≈5.6:1 on --bg), --celeste-ink is #8fc4ee (≈6.4:1). */
+:root[data-theme="dark"]{
+  --bg:#071a2e;
+  --bg-2:#0b2238;
+  --bg-3:#123049;
+  --white:#0f2740;             /* "card" surface, lifted off the ground */
+  --ink:#eaf2fb;
+  --ink-2:#c0d3e6;
+  --ink-soft:#a8c0d6;
+  --ink-faint:#9db4c9;
+  --celeste:#6ba7dd;
+  --celeste-deep:#8fc4ee;      /* large text / borders — lighter so it reads on dark */
+  --celeste-ink:#8fc4ee;
+  --celeste-pale:#2b4d69;
+  --celeste-wash:#102b44;
+  --gold:#d8ab4a;              /* nudged brighter to hold on the dark ground */
+  --gold-pale:#4a3c1e;
+  --line:rgba(230,240,251,.14);
+  --line-soft:rgba(230,240,251,.07);
+  --hd-veil:rgba(7,26,46,.97);
+  --hd-veil-blur:rgba(7,26,46,.80);
+}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+
+/* the theme toggle animates its two glyphs */
+.theme{margin-left:6px;width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;
+  border:1px solid var(--line);background:var(--white);border-radius:100px;cursor:pointer;
+  color:var(--ink-soft);transition:.3s var(--ease)}
+.theme:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.theme svg{width:17px;height:17px}
+.theme .sun-ic{display:none}
+.theme .moon-ic{display:block}
+:root[data-theme="dark"] .theme .sun-ic{display:block}
+:root[data-theme="dark"] .theme .moon-ic{display:none}
+/* smooth the surface swap, but never animate transforms/opacity of moving parts */
+body,.hd::before,.pcard,.paper,.raside,.arow,.langtoggle,.theme,.edu-card,.cert,.rtab td,.rtab th{
+  transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+@media(prefers-reduced-motion:reduce){
+  body,.hd::before,.pcard,.paper,.raside,.arow,.langtoggle,.theme,.edu-card{transition:none}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-synthesis-weight:none}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--bg);color:var(--ink);
+  font-size:17px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+::selection{background:var(--ink);color:var(--white)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--celeste-ink);outline-offset:3px;border-radius:2px}
+/* --gold was 2.84:1 on white, below the 3:1 WCAG 1.4.11 floor for focus rings */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:var(--celeste);border:3px solid var(--bg-2);border-radius:6px}
+
+.shell{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ══════════ TYPE PRIMITIVES ══════════ */
+.label{
+  font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.ital{font-family:var(--serif);font-style:italic;font-weight:400;font-variation-settings:'opsz' 144}
+
+/* masked line reveal — padding compensates for Vietnamese diacritics */
+/* padding compensates for Vietnamese marks: top for ẽ/ũ/ầ, bottom for the dot under ọ */
+.mask{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em;padding-bottom:.16em;margin-bottom:-.16em}
+.mask>span{display:block;transform:translateY(115%);transition:transform 1.15s var(--ease)}
+.go .mask>span{transform:translateY(0)}
+.mask:nth-child(2)>span{transition-delay:.09s}
+.mask:nth-child(3)>span{transition-delay:.18s}
+
+.fade{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.go.fade,.go .fade{opacity:1;transform:none}
+.stag>*{opacity:0;transform:translateY(20px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.go.stag>*{opacity:1;transform:none}
+.go.stag>*:nth-child(1){transition-delay:.04s}
+.go.stag>*:nth-child(2){transition-delay:.12s}
+.go.stag>*:nth-child(3){transition-delay:.2s}
+.go.stag>*:nth-child(4){transition-delay:.28s}
+.go.stag>*:nth-child(5){transition-delay:.36s}
+.go.stag>*:nth-child(6){transition-delay:.44s}
+
+/* ══════════ LOADER ══════════ */
+#load{position:fixed;inset:0;z-index:300;background:var(--ink);display:grid;place-items:center;
+  transition:transform 1.1s var(--ease);}
+#load.off{transform:translateY(-101%);visibility:hidden}
+/* Keep the header out of sight (and out of contrast checks) while the
+   opaque loader covers it. Scoped to :not(.no-js) so a JS-less page,
+   where #load is display:none, still shows its header. */
+html:not(.no-js) #load:not(.off) ~ .hd{opacity:0;visibility:hidden}
+#load .lw{text-align:center;color:var(--white)}
+#load .lsun{width:64px;height:64px;margin:0 auto 26px;animation:spin 14s linear infinite}
+#load .lname{font-family:var(--serif);font-style:italic;font-size:1.5rem;letter-spacing:.02em;opacity:.9}
+#load .lnum{font-size:.78rem;letter-spacing:.3em;margin-top:14px;color:var(--celeste)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ══════════ HEADER ══════════ */
+.hd{position:fixed;top:0;left:0;right:0;z-index:120;transition:transform .5s var(--ease)}
+.hd.up{transform:translateY(-100%)}
+.hd-in{max-width:1440px;margin:0 auto;padding:22px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px}
+/* --hd-veil: an opaque-enough header background so text stays legible even where
+   backdrop-filter is unsupported (older Firefox) or dropped. -webkit- prefix for Safari. */
+.hd::before{content:"";position:absolute;inset:0;background:var(--hd-veil);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  opacity:0;transition:opacity .4s;border-bottom:1px solid var(--line)}
+@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .hd::before{background:var(--hd-veil-blur)}
+}
+.hd.solid::before{opacity:1}
+.hd-in>*{position:relative;z-index:2}
+.hd-brand{display:flex;align-items:center;gap:11px;white-space:nowrap;font-weight:700;font-size:.92rem;letter-spacing:-.01em;text-decoration:none}
+.hd-brand svg{width:22px;height:22px}
+.hd-brand em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--celeste-ink)}
+.hd-nav{display:flex;gap:4px;align-items:center}
+.hd-nav a{position:relative;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);padding:9px 15px;border-radius:100px;transition:color .3s,background .3s}
+.hd-nav a:hover{color:var(--ink);background:var(--bg-3)}
+.hd-nav a.on{color:var(--white);background:var(--ink)}
+.langtoggle{margin-left:6px;min-width:44px;height:38px;padding:0 12px;border:1px solid var(--line);
+  background:var(--white);border-radius:100px;cursor:pointer;font-family:var(--sans);
+  font-size:.72rem;font-weight:600;letter-spacing:.12em;color:var(--ink-soft);
+  transition:.3s var(--ease)}
+.langtoggle:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.burg{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:100px;
+  background:var(--white);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burg i{display:block;width:16px;height:1.5px;background:var(--ink);transition:.35s var(--ease)}
+.burg.x i:nth-child(1){transform:translateY(3.25px) rotate(45deg)}
+.burg.x i:nth-child(2){transform:translateY(-3.25px) rotate(-45deg)}
+#bar{height:2px;width:0;background:var(--celeste-deep);position:relative;z-index:2}
+
+/* mobile sheet */
+/* clip-path alone leaves a full-viewport navy box in the layout: contrast
+   tooling then reads the header text as sitting on #0a2440. visibility is
+   flipped instantly on open and only after the close transition finishes. */
+.sheet{position:fixed;inset:0;z-index:110;background:var(--ink);display:flex;flex-direction:column;
+  justify-content:center;padding:0 var(--pad);gap:6px;clip-path:inset(0 0 100% 0);visibility:hidden;
+  transition:clip-path .8s var(--ease),visibility 0s linear .8s}
+.sheet.open{clip-path:inset(0 0 0 0);visibility:visible;
+  transition:clip-path .8s var(--ease),visibility 0s linear 0s}
+.sheet a{color:var(--white);text-decoration:none;font-size:2rem;font-weight:600;letter-spacing:-.02em;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:baseline}
+.sheet a span{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--celeste)}
+
+/* ══════════ HERO ══════════ */
+/* NOTE: use longhand padding-top/bottom only — a `padding: x 0` shorthand here
+   would override .shell's horizontal padding and slam content against the edge. */
+/* The graph canvas sits inside the hero's padding box and behind everything.
+   Hero children are lifted to z-index 1 so text always wins. */
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*:not(.hero-canvas){position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:130px;padding-bottom:0;position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,4vw,44px);flex-wrap:wrap}
+.hero-name{
+  font-weight:800;letter-spacing:-.045em;line-height:.92;
+  font-size:clamp(3rem,12.2vw,11.5rem);text-transform:none;
+}
+/* The gradient must live on the SAME element as the text. Putting background-clip:text
+   on the .mask wrapper renders nothing, because the inner span is transformed. */
+.hero-name .mask>span.l2{
+  font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.02em;
+  font-variation-settings:'opsz' 144;
+  background:linear-gradient(96deg,var(--celeste-deep) 0%,var(--celeste) 62%,var(--gold) 118%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;
+  margin-top:clamp(24px,4vw,42px);padding-top:26px;border-top:1px solid var(--line)}
+.hero-lede{max-width:46ch;font-size:clamp(1rem,1.35vw,1.16rem);color:var(--ink-soft);line-height:1.6}
+.hero-lede b{color:var(--ink);font-weight:600}
+.hero-side{display:flex;flex-direction:column;gap:18px;align-items:flex-end;text-align:right}
+.hero-emblem{width:92px;height:92px}
+.hero-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font-size:.76rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;padding:15px 28px;
+  border-radius:100px;border:1px solid var(--ink);transition:color .45s var(--ease),border-color .45s}
+.btn i{position:absolute;inset:0;background:var(--celeste-deep);border-radius:100px;
+  transform:translateY(101%);transition:transform .55s var(--ease);z-index:0}
+.btn span{position:relative;z-index:1}
+.btn:hover i{transform:translateY(0)}
+.btn:hover{color:var(--white);border-color:var(--celeste-deep)}
+.btn.fill{background:var(--ink);color:var(--white)}
+
+.scrollcue{display:flex;align-items:center;gap:10px;margin-top:clamp(28px,4vw,50px);padding-bottom:34px;color:var(--ink-faint);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.scrollcue .ln{width:44px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.scrollcue .ln::after{content:"";position:absolute;inset:0;background:var(--celeste-deep);animation:sweep 2.2s var(--ease) infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+
+/* ══════════ MARQUEE ══════════ */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);
+  overflow:hidden;padding:18px 0;display:flex;white-space:nowrap}
+.marq .track{display:flex;gap:0;animation:slide 34s linear infinite;flex-shrink:0}
+.marq:hover .track{animation-play-state:paused}
+.marq span{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.1vw,1.7rem);
+  padding:0 26px;color:var(--ink);display:inline-flex;align-items:center;gap:26px;font-weight:500}
+.marq span::after{content:"";width:7px;height:7px;background:var(--celeste);border-radius:50%;display:inline-block}
+@keyframes slide{to{transform:translateX(-100%)}}
+
+/* ══════════ SECTIONS ══════════ */
+.sec{padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px);position:relative}
+.shead{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,54px);align-items:start;
+  padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:clamp(36px,5vw,66px)}
+.sidx{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.6rem);
+  color:transparent;-webkit-text-stroke:1px var(--celeste);line-height:1}
+.stitle{font-weight:700;letter-spacing:-.035em;line-height:1;font-size:clamp(1.9rem,5.4vw,4.1rem)}
+.stitle em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.015em;color:var(--celeste-deep)}
+.slead{margin-top:14px;color:var(--ink-soft);max-width:52ch;font-size:1.02rem}
+
+/* ══════════ RESEARCH ══════════ */
+.rgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.rmain h3{font-weight:700;font-size:clamp(1.4rem,2.9vw,2.3rem);letter-spacing:-.03em;line-height:1.12;margin-bottom:14px}
+.rmeta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:30px;color:var(--ink-faint);font-size:.86rem}
+.rmeta .dot{width:4px;height:4px;background:var(--celeste);border-radius:50%}
+.rmeta b{color:var(--ink);font-weight:600}
+.rlist{display:grid;gap:0;border-top:1px solid var(--line)}
+.ritem{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;transition:.4s var(--ease)}
+.ritem:hover{padding-left:12px}
+.ritem .rn{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.95rem;padding-top:2px}
+.ritem h4{font-weight:600;font-size:1.02rem;margin-bottom:4px}
+.ritem p{color:var(--ink-soft);font-size:.95rem}
+.raside{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:30px;position:sticky;top:100px}
+.raside h5{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.chip{font-size:.76rem;font-weight:500;padding:7px 13px;border-radius:100px;background:var(--celeste-wash);
+  color:var(--celeste-ink);border:1px solid var(--celeste-pale);transition:.3s}
+.chip:hover{background:var(--celeste-deep);color:var(--white);border-color:var(--celeste-deep)}
+.upc{padding:14px 0;border-top:1px solid var(--line-soft)}
+.upc .ut{font-size:.9rem;font-weight:500;line-height:1.4}
+.upc .us{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.85rem;margin-top:3px}
+
+/* ══════════ AWARDS (index rows) ══════════ */
+.arow{display:grid;grid-template-columns:64px 1fr auto;gap:clamp(14px,2.5vw,34px);align-items:center;
+  padding:clamp(20px,2.6vw,30px) clamp(14px,2vw,26px);border-bottom:1px solid var(--line);
+  position:relative;text-decoration:none;transition:color .45s var(--ease);border-radius:14px}
+.arow:first-child{border-top:1px solid var(--line)}
+.arow .bgf{position:absolute;inset:0;background:var(--ink);border-radius:14px;transform:scaleY(0);
+  transform-origin:bottom;transition:transform .55s var(--ease);z-index:0}
+.arow:hover .bgf{transform:scaleY(1)}
+.arow>*:not(.bgf){position:relative;z-index:1}
+.arank{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--celeste);
+  font-family:var(--serif);font-style:italic;font-weight:600;font-size:1rem;color:var(--celeste-ink);
+  transition:.5s var(--ease);flex-shrink:0}
+.arow:hover .arank{border-color:var(--gold);color:var(--gold);transform:rotate(-10deg)}
+.atitle{font-weight:600;font-size:clamp(1rem,1.9vw,1.35rem);letter-spacing:-.02em;line-height:1.25}
+.adesc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease),opacity .45s;opacity:0;margin-top:0}
+.adesc>div{overflow:hidden}
+.arow:hover .adesc{grid-template-rows:1fr;opacity:1;margin-top:8px}
+.adesc p{font-size:.92rem;color:var(--celeste-pale);max-width:62ch;padding-top:2px}
+.ayear{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink-faint);transition:color .45s}
+.arow:hover .atitle{color:var(--white)}
+.arow:hover .ayear{color:var(--gold)}
+
+/* ══════════ PROJECTS ══════════ */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,30px)}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3.2vw,42px);
+  position:relative;overflow:hidden;transition:transform .55s var(--ease),box-shadow .55s var(--ease),border-color .4s;
+  display:flex;flex-direction:column;min-height:100%}
+.pcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--celeste-deep),var(--celeste),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.pcard:hover{transform:translateY(-7px);box-shadow:0 26px 50px -30px rgba(10,36,64,.4);border-color:var(--celeste-pale)}
+.pcard:hover::after{transform:scaleX(1)}
+.pnum{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--gold);margin-bottom:16px;display:block}
+.pcard h3{font-weight:700;font-size:clamp(1.2rem,2.2vw,1.65rem);letter-spacing:-.025em;line-height:1.18;margin-bottom:8px}
+.porg{font-family:var(--serif);font-style:italic;color:var(--celeste-ink);font-size:.95rem;margin-bottom:16px}
+.pcard p{color:var(--ink-soft);font-size:.96rem;margin-bottom:9px}
+.pcard .chips{margin:20px 0 0}
+/* margin-top:auto bottom-aligns the links across equal-height cards, but on a
+   text-heavy card the auto gap collapses and the links crowd the chips.
+   padding-top guarantees a minimum breathing space regardless of that gap. */
+.pcard .plinks{padding-top:26px}
+
+/* ══════════ SKILLS ══════════ */
+.kgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(26px,4vw,56px)}
+.kcol h3, .kcol .kcol-t{font-weight:600;font-size:1.05rem;letter-spacing:-.01em;padding-bottom:12px;margin-bottom:16px;
+  border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:11px}
+.kcol h3 .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.88rem}
+.krow{display:flex;flex-wrap:wrap;gap:7px}
+.ktag{font-size:.85rem;font-weight:500;padding:8px 15px;border-radius:100px;background:var(--white);
+  border:1px solid var(--line);color:var(--ink-soft);transition:.35s var(--ease);cursor:default}
+.ktag:hover{background:var(--ink);color:var(--white);border-color:var(--ink);transform:translateY(-3px)}
+
+/* ══════════ CAREER / EDU ══════════ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,80px)}
+.sub2{font-weight:700;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.028em;margin-bottom:26px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px}
+.sub2 .n{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.9rem;color:var(--gold);letter-spacing:0}
+.ent{padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--line-soft);position:relative;padding-left:20px}
+.ent:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.ent::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;
+  background:var(--celeste);transition:.4s var(--ease)}
+.ent:hover::before{background:var(--gold);transform:scale(1.6)}
+.ewhen{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.9rem;margin-bottom:3px}
+.ent h4{font-weight:600;font-size:1.1rem;letter-spacing:-.015em;line-height:1.3}
+.eorg{color:var(--celeste-ink);font-size:.92rem;margin-bottom:11px;font-weight:500}
+.ent ul{list-style:none;display:grid;gap:8px}
+.ent ul li{color:var(--ink-soft);font-size:.94rem;padding-left:17px;position:relative}
+.ent ul li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:1px;background:var(--celeste)}
+.ent ul li b{color:var(--ink);font-weight:600}
+
+.certs{display:grid}
+.cert{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:15px 10px;border-bottom:1px solid var(--line-soft);
+  border-radius:10px;transition:.35s var(--ease);align-items:baseline}
+.cert:hover{background:var(--white);padding-left:18px}
+.cert .cn{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.88rem}
+.cert .cname{font-weight:500;font-size:.97rem;line-height:1.35}
+.cert .cby{color:var(--ink-faint);font-size:.87rem}
+
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.lang{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center;transition:.4s var(--ease)}
+.lang:hover{border-color:var(--celeste);transform:translateY(-4px)}
+.lang .ln{font-weight:600;font-size:.98rem;letter-spacing:-.01em}
+.lang .ll{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.85rem;margin-top:2px}
+
+/* ══════════ CONTACT ══════════ */
+.cta{background:var(--ink);color:var(--white);border-radius:clamp(20px,3vw,34px);
+  padding:clamp(46px,7vw,100px) clamp(24px,5vw,70px);text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(107,167,221,.22),transparent 68%);top:-46%;left:50%;transform:translateX(-50%)}
+.cta>*{position:relative;z-index:2}
+.cta .csun{width:56px;height:56px;margin:0 auto 26px;animation:spin 40s linear infinite}
+.cta h2{font-weight:700;font-size:clamp(1.9rem,5.6vw,4.2rem);letter-spacing:-.04em;line-height:1;margin-bottom:18px}
+.cta h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--celeste);letter-spacing:-.02em}
+.cta p{color:rgba(255,255,255,.62);max-width:48ch;margin:0 auto 40px;font-size:1.04rem}
+.cmail{display:inline-block;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,3.4vw,2.4rem);
+  color:var(--white);text-decoration:none;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.3);transition:.4s}
+.cmail:hover{color:var(--celeste);border-color:var(--celeste)}
+.csocial{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.csocial a{text-decoration:none;font-size:.76rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  padding:13px 26px;border-radius:100px;border:1px solid rgba(255,255,255,.24);color:var(--white);transition:.4s var(--ease)}
+.csocial a:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+
+footer{padding-top:44px;padding-bottom:40px}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  padding-top:26px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:.8rem}
+.fbar .fn{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:1rem}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .mask>span{transform:none}
+  .fade,.stag>*{opacity:1;transform:none}
+}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media(max-width:1080px){
+  .rgrid{grid-template-columns:1fr}
+  .raside{position:static}
+}
+@media(max-width:900px){
+  .hd-nav{display:none}
+  .burg{display:flex}
+  .hero-grid{grid-template-columns:1fr;align-items:start;gap:28px}
+  .hero-side{align-items:flex-start;text-align:left}
+  .hero-acts{justify-content:flex-start}
+  .pgrid,.kgrid,.two{grid-template-columns:1fr}
+  .langs{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .hero{padding-top:110px}
+  .arow{grid-template-columns:44px 1fr;row-gap:8px;padding:20px 12px}
+  .arank{width:40px;height:40px;font-size:.86rem}
+  .ayear{grid-column:2;font-size:1rem}
+  .shead{grid-template-columns:1fr;gap:10px}
+  .adesc{grid-template-rows:1fr;opacity:1;margin-top:8px}
+  .adesc p{color:var(--ink-soft)}
+  .arow:hover .bgf{transform:scaleY(0)}
+  .arow:hover .atitle{color:var(--ink)}
+  .arow:hover .ayear{color:var(--ink-faint)}
+}
+
+/* ═══════════ A11Y ═══════════ */
+.skip{
+  position:absolute;left:12px;top:-100px;z-index:400;
+  background:var(--ink);color:var(--white);padding:13px 22px;border-radius:0 0 12px 12px;
+  font-size:.82rem;font-weight:600;letter-spacing:.08em;text-decoration:none;
+  transition:top .25s var(--ease);
+}
+.skip:focus{top:0}
+
+/* Without JS the reveal classes would stay at opacity:0 forever — see the
+   <noscript> block in index.html, which neutralises them. */
+.no-js .fade,.no-js .stag>*{opacity:1;transform:none}
+.no-js .mask>span{transform:none}
+.no-js #load{display:none}
+
+/* ═══════════ FRAUNCES VARIABLE AXES ═══════════
+   The shipped file keeps SOFT (0–100) and WONK (0–1); wght and opsz were
+   instanced out to meet the size budget, so opsz sits at the display cut (144).
+
+   Verified in-browser, against both this subset and the untouched upstream
+   variable font: WONK has NO visible effect on the Italic. Fraunces' "wonky"
+   letterforms — the single-storey swash g, the slanted terminals — are already
+   the italic's default shapes, so the rvrn substitution it drives changes
+   nothing here. (It is the upright Roman cut where WONK earns its keep.) The
+   axis is left at its default rather than set to a value that implies an
+   effect it does not have.
+
+   SOFT does work and is measurable: it rounds the terminals and widens the
+   same string by ~0.8%. Small italics run sharp because opsz is pinned to the
+   display cut, so they get SOFT to compensate; display sizes stay crisp at 0. */
+
+/* Display italics — crisp terminals. */
+.hero-name .mask>span.l2,
+.stitle em,
+.cta h2 em,
+.cmail,
+#load .lname{
+  font-variation-settings:'SOFT' 0;
+}
+
+/* Text-size italics — softened to offset the pinned display optical size. */
+.ital,
+.hd-brand em,
+.sidx,
+.ritem .rn,
+.porg,
+.arank,
+.ayear,
+.pnum,
+.kcol .kcol-t .n,
+.sub2 .n,
+.ewhen,
+.cert .cn,
+.lang .ll,
+.fbar .fn,
+.upc .us,
+.sheet a span{
+  font-variation-settings:'SOFT' 52;
+}
+
+/* ═══════════ GNN PIPELINE DIAGRAM ═══════════
+   Scroll-linked (motion level L2): --p is written by main.js from the figure's
+   own scroll progress, so the four stages resolve as the reader moves rather
+   than firing once. Everything degrades to the finished state when --p is 1,
+   which is what prefers-reduced-motion and the no-JS path both land on. */
+.dgwrap{grid-column:1/-1;margin-top:clamp(26px,3.5vw,44px);--p:1}
+.dgram{width:100%;height:auto;display:block;overflow:visible;color:var(--celeste-deep)}
+.dgwrap figcaption{margin-top:14px;font-size:.9rem;color:var(--ink-faint);max-width:56ch}
+
+/* stage gate: each panel needs --p past its own slot before it resolves */
+.dg-p{opacity:calc((var(--p) * 4) - var(--s));transition:opacity .25s linear}
+.dg-node{fill:var(--celeste);stroke:var(--white);stroke-width:1.5}
+.dg-node-hi{fill:var(--gold)}
+.dg-edge{stroke:var(--celeste);stroke-width:1.4;opacity:.42}
+.dg-edge-hi{stroke:var(--gold);stroke-width:2;opacity:.9}
+.dg-arrow{stroke:var(--gold);stroke-width:1.4;opacity:.85}
+.dg-fade{opacity:calc(1 - ((var(--p) * 4) - 2));fill:var(--celeste-pale)}
+.dg-bar{fill:var(--celeste-deep);opacity:.9;
+  transform:scaleX(calc(clamp(0, (var(--p) * 4) - 2 - (var(--i) * .12), 1)));
+  transform-origin:left center;transform-box:fill-box}
+.dg-prot{fill:var(--celeste-wash);stroke:var(--celeste);stroke-width:1.6}
+.dg-pocket{fill:rgba(184,145,47,.16);stroke:var(--gold);stroke-width:1.8;
+  stroke-dasharray:220;stroke-dashoffset:calc(220 - (clamp(0, (var(--p) * 4) - 3, 1) * 220))}
+.dg-lig{fill:var(--gold);opacity:clamp(0, (var(--p) * 4) - 3.4, 1)}
+.dg-flow line{stroke:var(--line);stroke-width:1.4}
+.dg-flow path{fill:var(--ink-faint)}
+.dg-lab{fill:var(--ink-soft);font-size:12px;font-weight:600;text-anchor:middle;
+  letter-spacing:.06em;font-family:var(--sans)}
+.dg-num{fill:var(--gold);font-size:13px;font-style:italic;font-family:var(--serif)}
+
+@media(max-width:760px){
+  /* four stages side by side stop being legible; let it scroll horizontally */
+  .dgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .dgram{min-width:640px}
+}
+
+/* ═══════════ TIMELINE (motion level L2) ═══════════
+   The dots on .ent were previously unconnected. This draws the spine between
+   them as the reader scrolls: --p is written by main.js, and the rail scales
+   from the top. Falls back to fully drawn (--p:1) with no JS or reduced motion. */
+.tl{position:relative;--p:1}
+.tl::before{
+  content:"";position:absolute;left:2.5px;top:14px;bottom:14px;width:1.5px;
+  background:linear-gradient(var(--celeste),var(--gold));
+  transform:scaleY(var(--p));transform-origin:top center;
+}
+/* the dot only fills in once the rail has reached it */
+.tl .ent::before{background:var(--celeste-pale)}
+.tl .ent.lit::before{background:var(--celeste)}
+.tl .ent.lit:hover::before{background:var(--gold);transform:scale(1.6)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}
+
+
+/* ═══════════ SKILLS GRAPH ═══════════
+   Decorative-but-informative: it is aria-hidden and the chip lists below stay
+   in the DOM as the real, readable content (§4.7 asks for a flat fallback for
+   mobile and screen readers — keeping both means no one loses information).
+   Below 900px it is hidden entirely; the lists carry the section alone. */
+.sgwrap{margin:0 0 clamp(30px,4vw,52px)}
+.skillgraph{width:100%;height:auto;display:block}
+.sgwrap figcaption{margin-top:10px;font-size:.9rem;color:var(--ink-faint);max-width:62ch}
+
+.sg-e{stroke:var(--celeste);stroke-width:1.1;opacity:.30;transition:.35s var(--ease)}
+.sg-bridge{stroke:var(--gold);stroke-width:1.8;opacity:.55}
+.sg-n circle{fill:var(--celeste);stroke:var(--white);stroke-width:1.5;transition:.35s var(--ease)}
+.sg-n text{fill:var(--ink-faint);font-size:10.5px;font-family:var(--sans);font-weight:500;
+  text-anchor:middle;transition:.35s var(--ease)}
+.sg-hub circle{fill:var(--celeste-deep)}
+.sg-hub text{fill:var(--ink-soft);font-size:11px;font-weight:600}
+.sg-cl{fill:var(--gold);font-size:10px;font-weight:600;letter-spacing:.18em;
+  text-anchor:middle;font-family:var(--sans);opacity:.85}
+
+/* hover: isolate a skill and everything it touches */
+.skillgraph.focus .sg-e{opacity:.07}
+.skillgraph.focus .sg-n circle{fill:var(--celeste-pale)}
+.skillgraph.focus .sg-n text{opacity:.25}
+.skillgraph.focus .sg-e.on{opacity:1;stroke:var(--gold);stroke-width:2}
+.skillgraph.focus .sg-n.on circle{fill:var(--gold)}
+.skillgraph.focus .sg-n.on text{opacity:1;fill:var(--ink)}
+.sg-n{cursor:default}
+
+@media(max-width:900px){ .sgwrap{display:none} }
+@media(prefers-reduced-motion:reduce){ .sg-e,.sg-n circle,.sg-n text{transition:none} }
+
+/* ═══════════ PAPERS ═══════════ */
+.rbadge{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold-deep,var(--gold));background:rgba(184,145,47,.12);
+  border:1px solid var(--gold-pale);padding:5px 11px;border-radius:100px;margin-bottom:14px}
+.rabs{color:var(--ink-soft);font-size:1.02rem;margin-bottom:26px;max-width:66ch}
+.rabs b{color:var(--ink);font-weight:600}
+
+.rtab{width:100%;border-collapse:collapse;margin:28px 0 22px;font-size:.93rem}
+.rtab caption{text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-faint);padding-bottom:10px}
+.rtab th,.rtab td{padding:11px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.rtab th{text-align:left;font-weight:500;color:var(--ink-soft);padding-right:20px}
+.rtab td{text-align:right;font-weight:600;color:var(--ink);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.rtab tr:last-child th,.rtab tr:last-child td{border-bottom:none}
+
+.rlink,.plinks a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--celeste-ink);border-bottom:1px solid var(--celeste-pale);
+  padding-bottom:3px;transition:.3s var(--ease)}
+.rlink:hover,.plinks a:hover{color:var(--ink);border-color:var(--gold)}
+.raside .ut a{color:var(--celeste-ink);text-decoration:none;font-size:.88rem}
+.raside .ut a:hover{color:var(--ink)}
+
+.papers-h{margin-top:clamp(46px,6vw,74px)}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,30px)}
+.paper{background:var(--white);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(24px,3vw,36px);transition:.45s var(--ease);display:flex;flex-direction:column}
+.paper:hover{transform:translateY(-5px);box-shadow:0 22px 44px -28px rgba(10,36,64,.35);
+  border-color:var(--celeste-pale)}
+.pmeta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;
+  color:var(--ink-faint);margin-bottom:12px}
+.pmeta .dot{width:4px;height:4px;border-radius:50%;background:var(--celeste)}
+.paper h4{font-weight:700;font-size:clamp(1.05rem,1.7vw,1.28rem);letter-spacing:-.02em;
+  line-height:1.25;margin-bottom:12px}
+.paper>p{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+.paper>p b{color:var(--ink);font-weight:600}
+.pfacts{list-style:none;display:grid;gap:9px;margin-bottom:20px}
+.pfacts li{color:var(--ink-soft);font-size:.9rem;padding-left:18px;position:relative;line-height:1.5}
+.pfacts li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:1.5px;background:var(--gold)}
+.pfacts li b{color:var(--ink);font-weight:600}
+.plinks{display:flex;gap:18px;margin-top:auto}
+sub{font-size:.72em}
+
+@media(max-width:900px){ .papers{grid-template-columns:1fr} }
+@media(max-width:560px){
+  .rtab{font-size:.86rem}
+  .rtab th,.rtab td{display:block;text-align:left;padding:6px 0}
+  .rtab th{border-bottom:none;padding-bottom:2px}
+  .rtab td{border-bottom:1px solid var(--line-soft);padding-bottom:12px}
+}
+
+/* ═══════════ CONTACT FORM ═══════════
+   Sits on the navy .cta block, so inputs are styled against a dark ground in
+   both themes. Status is an aria-live region — no alert(), per §4.9. */
+.cform{max-width:560px;margin:8px auto 34px;text-align:left;display:grid;gap:16px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cf-field{display:grid;gap:7px}
+.cform label{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.cform input,.cform textarea{
+  font-family:var(--sans);font-size:1rem;color:#fff;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:13px 15px;transition:border-color .25s,background .25s;resize:vertical}
+.cform input::placeholder,.cform textarea::placeholder{color:rgba(255,255,255,.4)}
+.cform input:hover,.cform textarea:hover{border-color:rgba(255,255,255,.34)}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--celeste);background:rgba(255,255,255,.1)}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+.cform input:user-invalid,.cform textarea:user-invalid{border-color:#e88}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.cf-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cf-btn{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink);background:#fff;border:1px solid #fff;border-radius:100px;padding:14px 30px;cursor:pointer;
+  transition:.3s var(--ease)}
+.cf-btn:hover:not(:disabled){background:var(--celeste);border-color:var(--celeste);color:#04223d;transform:translateY(-1px)}
+.cf-btn:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+.cf-btn:disabled{opacity:.6;cursor:progress}
+.cf-status{margin:0;font-size:.92rem;font-family:var(--serif);font-style:italic}
+.cf-status.ok{color:#8fe0c0}
+.cf-status.err{color:#f2a6a6}
+.cf-status.busy{color:rgba(255,255,255,.7)}
+.cf-or{margin:6px auto 14px;color:rgba(255,255,255,.5);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:560px){ .cf-row{grid-template-columns:1fr} }
+@media(prefers-reduced-motion:reduce){ .cf-btn:hover:not(:disabled){transform:none} }
