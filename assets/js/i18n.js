@@ -115,6 +115,11 @@ const VI = {
 
   'e1.w': 'T8/2024 – T12/2024', 'e2.w': 'T8/2019 – T6/2024', 'e3.w': '2024 – nay',
   'e4.w': '2024 – 2025', 'e5.w': 'T5/2022 – T5/2024', 'e6.w': '2024',
+  'e9.w': '2026 – nay',
+  'e9.t': 'Học viện Hàng không Việt Nam',
+  'e9.o': 'TP. Hồ Chí Minh · sắp đổi tên thành Học viện Hàng không Vũ trụ Việt Nam',
+  'e9.b1': 'Bắt đầu chương trình đại học từ năm 2026.',
+  'e9.b2': 'Học viện đang chuyển hướng sang hàng không vũ trụ — thang bậc tiếp theo tự nhiên cho một hướng AI đọc cấu trúc từ phân tử đến vũ trụ.',
   'e7.w': 'T8/2023 – T6/2026', 'e8.w': 'T8/2019 – T5/2023',
 
   'e1.t': 'Thực tập sinh Phân tích &amp; Kỹ thuật Dữ liệu',

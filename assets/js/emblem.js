@@ -7,8 +7,15 @@
  * @param {SVGElement} el   target <svg viewBox="0 0 120 120">
  * @param {object}     opt  a = ray colour, b = spoke/ring colour, w = stroke width
  */
-export function sun(el,{a='#b8912f',b='#6ba7dd',w=1.5}={}){
+export function sun(el,{a='#b8912f',b='#6ba7dd',w=1.5,orbit=false}={}){
   if(!el)return;const cx=60,cy=60,N=28;let s='';
+  /* An optional tilted orbit reads two ways at once — a planet's path around
+     the sun (aerospace) and an electron's around a nucleus (the molecular work).
+     Drawn behind the rays so it only peeks out at the wide sides; the traveller
+     dot goes on top. Kept off the tiny header mark, which must stay crisp. */
+  if(orbit){
+    s+=`<g transform="rotate(-24 60 60)"><ellipse cx="60" cy="60" rx="56" ry="20" fill="none" stroke="${b}" stroke-width="${(w*.7).toFixed(2)}" opacity=".5"/></g>`;
+  }
   for(let i=0;i<N;i++){
     const ang=(i/N)*Math.PI*2,r1=30,r2=(i%2===0)?53:43;
     const x2=cx+Math.cos(ang)*r2,y2=cy+Math.sin(ang)*r2;
@@ -25,6 +32,11 @@ export function sun(el,{a='#b8912f',b='#6ba7dd',w=1.5}={}){
   s+=`<circle cx="60" cy="60" r="29" fill="none" stroke="${b}" stroke-width="${w}"/>`;
   s+=`<circle cx="60" cy="60" r="22" fill="none" stroke="${a}" stroke-width="${w*.7}"/>`;
   s+=`<circle cx="60" cy="60" r="11" fill="none" stroke="${b}" stroke-width="${w*.7}"/>`;
+  if(orbit){
+    const rot=-24*Math.PI/180, r=56;
+    const px=(60+r*Math.cos(rot)).toFixed(1), py=(60+r*Math.sin(rot)).toFixed(1);
+    s+=`<circle cx="${px}" cy="${py}" r="${(w*1.4).toFixed(1)}" fill="${a}"/>`;
+  }
   el.innerHTML=s;
 }
 
@@ -57,8 +69,8 @@ export function sunPoints(cx, cy, scale, N = 28){
 
 /** Paint every emblem on the page. */
 export function initEmblems(){
-  sun(document.getElementById('sunA'),{a:'#e8dcbc',b:'#6ba7dd',w:2});
-  sun(document.getElementById('sunB'),{w:4});
-  sun(document.getElementById('sunC'));
-  sun(document.getElementById('sunD'),{a:'#e8dcbc',b:'#6ba7dd',w:2});
+  sun(document.getElementById('sunA'),{a:'#e8dcbc',b:'#6ba7dd',w:2,orbit:true});   // loader
+  sun(document.getElementById('sunB'),{w:4});                                       // header — tiny, kept clean
+  sun(document.getElementById('sunC'),{orbit:true});                                // hero
+  sun(document.getElementById('sunD'),{a:'#e8dcbc',b:'#6ba7dd',w:2,orbit:true});    // contact
 }
