@@ -35,6 +35,7 @@ export function createGraph(canvas){
 
   let W = 0, H = 0, dpr = 1;
   let nodes = [], edges = [];
+  let stars = [], orbits = [];         // the cosmic layer: molecules meet the cosmos
   let raf = 0, running = false, painted = false;
   let mode = 'chaos';                 // chaos → converge → disperse → ambient
   let phaseStart = 0;
@@ -101,6 +102,27 @@ export function createGraph(canvas){
     }
   }
 
+  /* Cosmic layer — the aerospace / cosmology half of the through-line. A faint
+     starfield plus two large elliptical orbits (bigger than the viewport, so
+     they read as arcs of something vast) each carrying a slow gold satellite.
+     The molecular graph draws on top; together they say "molecules to cosmos". */
+  function buildCosmos(){
+    const nStars = W < 640 ? 24 : 52;
+    stars = Array.from({ length: nStars }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.1 + 0.35,
+      tw: Math.random() * 6.283,               // twinkle phase
+      ts: 0.0006 + Math.random() * 0.0016      // twinkle speed
+    }));
+    const m = Math.min(W, H);
+    orbits = [
+      // one orbit kept within the frame so its satellite always reads, in the
+      // emptier right half; one grand sweep for depth (satellite drifts on/off).
+      { cx: W * 0.68, cy: H * 0.34, rx: m * 0.34, ry: m * 0.14, rot: -0.34, a: Math.random() * 6.283, sp: 0.00020 },
+      { cx: W * 0.46, cy: H * 0.6,  rx: m * 0.78, ry: m * 0.32, rot: 0.52,  a: Math.random() * 6.283, sp: -0.00012 }
+    ];
+  }
+
   function resize(){
     const r = canvas.getBoundingClientRect();
     if(r.width < 2 || r.height < 2) return;
@@ -110,8 +132,18 @@ export function createGraph(canvas){
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     build(countFor(W));
+    buildCosmos();
     if(mode === 'ambient' || REDUCED) snapHome();
     if(REDUCED) draw(0);
+  }
+
+  /** Satellite position on its tilted elliptical orbit. */
+  function satPos(o){
+    const ox = Math.cos(o.a) * o.rx, oy = Math.sin(o.a) * o.ry;
+    return {
+      x: o.cx + ox * Math.cos(o.rot) - oy * Math.sin(o.rot),
+      y: o.cy + ox * Math.sin(o.rot) + oy * Math.cos(o.rot)
+    };
   }
 
   function snapHome(){
@@ -191,10 +223,29 @@ export function createGraph(canvas){
       }
       n.glow += (target - n.glow) * (target > n.glow ? 0.22 : 0.06);
     }
+
+    // advance the satellites along their orbits
+    for(const o of orbits) o.a += o.sp;
   }
 
-  function draw(){
+  function draw(now = performance.now()){
     ctx.clearRect(0, 0, W, H);
+
+    // ── cosmic layer, behind the molecular graph ──
+    for(const s of stars){
+      const a = 0.14 + 0.4 * (0.5 + 0.5 * Math.sin(now * s.ts + s.tw));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, 6.2832);
+      ctx.fillStyle = `rgba(${CEL},${a.toFixed(3)})`;
+      ctx.fill();
+    }
+    for(const o of orbits){
+      ctx.beginPath();
+      ctx.ellipse(o.cx, o.cy, o.rx, o.ry, o.rot, 0, 6.2832);
+      ctx.strokeStyle = `rgba(${CEL},0.14)`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
 
     ctx.lineCap = 'round';
     for(const e of edges){
@@ -220,6 +271,28 @@ export function createGraph(canvas){
       ctx.fillStyle = g > 0.02
         ? `rgba(${GOLD},${(0.35 + g * 0.5).toFixed(3)})`
         : `rgba(${CEL},0.5)`;
+      ctx.fill();
+    }
+
+    // ── satellites on top: the clearest aerospace signal — a gold point with a
+    //    soft halo and a short fading trail, so it reads as something in orbit ──
+    for(const o of orbits){
+      const dir = Math.sign(o.sp) || 1;
+      for(let k = 6; k >= 1; k--){                     // trail, back to front
+        const t = satPos({ ...o, a: o.a - dir * k * 0.045 });
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, 1.6, 0, 6.2832);
+        ctx.fillStyle = `rgba(${GOLD},${(0.05 + (6 - k) * 0.02).toFixed(3)})`;
+        ctx.fill();
+      }
+      const p = satPos(o);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 8, 0, 6.2832);
+      ctx.fillStyle = `rgba(${GOLD},0.15)`;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.8, 0, 6.2832);
+      ctx.fillStyle = `rgba(${GOLD},1)`;
       ctx.fill();
     }
     painted = true;

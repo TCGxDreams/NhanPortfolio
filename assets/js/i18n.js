@@ -20,7 +20,7 @@ const VI = {
   'sheet.contact': 'Liên hệ',
 
   'hero.kicker': 'Hồ sơ — Thành phố Hồ Chí Minh',
-  'hero.lede': 'Nhà nghiên cứu AI làm việc ở nơi <b>học sâu</b> gặp <b>sinh học phân tử</b> — thiết kế mạng nơ-ron đồ thị nhẹ để dự đoán vị trí gắn kết protein–ligand, và xây dựng những công cụ AI giúp khoa học cùng giáo dục đến gần mọi người hơn.',
+  'hero.lede': 'Nhà nghiên cứu AI làm việc với <b>cấu trúc ở mọi thang bậc</b> — từ <b>vị trí gắn kết protein–ligand</b> đến <b>cấu trúc quy mô lớn của vũ trụ</b> — theo hướng nhẹ và ưu tiên diễn giải. Nay mang lăng kính đó vào <b>hàng không vũ trụ</b>.',
   'hero.scroll': 'Cuộn để khám phá',
   'btn.research': 'Nghiên cứu', 'btn.contact': 'Liên hệ',
 
