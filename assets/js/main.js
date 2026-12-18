@@ -5,164 +5,170 @@ import { initI18n } from './i18n.js';
 initEmblems();
 initI18n();
 
-/* Hero canvas — the signature element. Exposed for the loader choreography. */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Cover canvas — the signature element. Exposed for the loader choreography. */
 const graph = createGraph(document.getElementById('gcanvas'));
 
-/* ── Marquee ── */
-const words=['Graph Neural Networks','Bioinformatics','AI for Drug Discovery','Protein Structure','AI for Education','Computational Biology'];
-const mk=()=>words.map(w=>`<span>${w}</span>`).join('');
-document.getElementById('track').innerHTML=mk();
-document.getElementById('track2').innerHTML=mk();
-
 /* ── Loader ──────────────────────────────────────────────────────────────
-   The counter tracks real work, not a random walk: fonts decoded, window
-   load, and the hero canvas having painted its first frame. The displayed
-   number eases toward the true ratio so it still reads smoothly.
-   On completion the graph converges onto the Sol de Mayo ray coordinates
-   just as the curtain lifts, then releases into the background lattice. */
+   The counter tracks real work (fonts decoded, window load, the cover's first
+   painted frame), eased so it still reads smoothly. On completion the cover's
+   stars converge into the Sol de Mayo around the setting sun as the curtain
+   lifts, then drift back out into constellations. */
 (function(){
   const el=document.getElementById('load'), num=document.getElementById('lnum');
-  const MIN_MS=800, FALLBACK_MS=3200;
-  const t0=performance.now();
-
+  const MIN_MS=800, FALLBACK_MS=3200, t0=performance.now();
   const tasks=[
     document.fonts ? document.fonts.ready : Promise.resolve(),
-    new Promise(r=>{ if(document.readyState==='complete') r();
-                     else window.addEventListener('load',r,{once:true}) }),
+    new Promise(r=>{ if(document.readyState==='complete') r(); else addEventListener('load',r,{once:true}) }),
     new Promise(r=>{ const tick=()=>graph.ready?r():requestAnimationFrame(tick); tick() })
   ];
-
   let done=0;
   tasks.forEach(p=>Promise.resolve(p).then(()=>{done++}).catch(()=>{done++}));
-
   let shown=0, raf=0;
   (function tick(){
-    const real=(done/tasks.length)*100;
-    const floor=Math.min(100,((performance.now()-t0)/MIN_MS)*100);
+    const real=(done/tasks.length)*100, floor=Math.min(100,((performance.now()-t0)/MIN_MS)*100);
     shown+=(Math.min(real,floor)-shown)*0.14;
     num.textContent=String(Math.min(100,Math.round(shown))).padStart(3,'0');
-    if(shown<99.4) raf=requestAnimationFrame(tick);
-    else finish();
+    if(shown<99.4) raf=requestAnimationFrame(tick); else finish();
   })();
-
   let fired=false;
   function finish(){
     if(fired)return; fired=true;
-    cancelAnimationFrame(raf);
-    num.textContent='100';
-
-    graph.converge();
-    graph.sync();
-    el.classList.add('off');
-
-    setTimeout(()=>graph.disperse(), 560);
-
+    cancelAnimationFrame(raf); num.textContent='100';
+    graph.converge(); graph.sync(); el.classList.add('off');
+    setTimeout(()=>graph.disperse(), 640);
     document.getElementById('heroName').classList.add('go');
-    document.querySelectorAll('.hero .fade').forEach(e=>e.classList.add('go'));
-
-    /* Drop it from the DOM once it has slid away. While it lingers as a
-       full-viewport navy layer, contrast tooling reads the header text as
-       sitting on #0a2440 and (correctly) fails it. */
+    /* Drop it once it has faded: lingering as a full-viewport layer, it makes
+       contrast tooling read every text as sitting on the film black. */
     const drop=()=>el.remove();
-    el.addEventListener('transitionend',drop,{once:true});
-    setTimeout(drop,1400);
+    el.addEventListener('transitionend',drop,{once:true}); setTimeout(drop,1400);
   }
-
-  setTimeout(finish,FALLBACK_MS); /* a hung font must never trap the page */
+  setTimeout(finish,FALLBACK_MS);   /* a hung font must never trap the page */
 })();
 
-/* ── Header: hide on scroll down, progress bar ── */
-let last=0;const hd=document.getElementById('hd'),bar=document.getElementById('bar');
-addEventListener('scroll',()=>{
-  const y=scrollY;
-  hd.classList.toggle('solid',y>30);
-  hd.classList.toggle('up',y>last&&y>340&&!document.getElementById('sheet').classList.contains('open'));
-  last=y;
-  const h=document.documentElement.scrollHeight-innerHeight;
-  bar.style.width=(h>0?(y/h)*100:0)+'%';
-},{passive:true});
-
-/* ── Theme toggle ─────────────────────────────────────────────────────────
-   The pre-paint script in <head> already set data-theme. Here we only handle
-   the click: flip it, mirror it into the URL (shareable, no localStorage),
-   and keep the address-bar tint in step. The hero canvas and emblems use the
-   same celeste/gold hues in both themes, so nothing there needs repainting. */
+/* ── Theme: Arrakis night (default) ⇄ paper ─────────────────────────────
+   The pre-paint script in <head> already resolved it. URL is the only memory
+   (shareable; no localStorage). The cover, finale and loader are cinema and
+   stay dark in both. */
 (function(){
-  const btn=document.getElementById('themebtn');
-  if(!btn)return;
-  const meta=document.querySelector('meta[name="theme-color"]');
-  const root=document.documentElement;
+  const btn=document.getElementById('themebtn'); if(!btn)return;
+  const meta=document.querySelector('meta[name="theme-color"]'), root=document.documentElement;
   const sync=()=>{
-    const dark=root.dataset.theme==='dark';
-    btn.setAttribute('aria-pressed',String(dark));
-    if(meta) meta.content = dark ? '#071a2e' : '#fafbfd';
+    const light=root.dataset.theme==='light';
+    btn.setAttribute('aria-pressed',String(light));
+    btn.setAttribute('aria-label', light ? 'Paper theme on — switch to dark' : 'Dark theme on — switch to paper');
+    if(meta) meta.content = light ? '#EBDDC1' : '#0c0907';
   };
   sync();
   btn.addEventListener('click',()=>{
-    const dark = root.dataset.theme!=='dark';
-    root.dataset.theme = dark ? 'dark' : 'light';
+    const light=root.dataset.theme!=='light';
+    root.dataset.theme = light ? 'light' : 'dark';
     const url=new URL(location.href);
-    url.searchParams.set('theme', dark ? 'dark' : 'light');
+    light ? url.searchParams.set('theme','light') : url.searchParams.delete('theme');
     history.replaceState(null,'',url);
     sync();
   });
 })();
 
-/* ── Mobile sheet: aria state, focus trap, Esc, focus restore ── */
-const burg=document.getElementById('burg'),sheet=document.getElementById('sheet');
-const sheetLinks=[...sheet.querySelectorAll('a')];
+/* ── Sticky chapter tabs, progress, timecode ────────────────────────────
+   One scroll handler (rAF-throttled) drives: the active tab, the progress
+   bar, and the film timecode chip. The page is read as a reel: scroll
+   position maps onto a 12-minute runtime at 24 fps. */
+(function(){
+  const tabs=document.getElementById('tabs'), list=document.getElementById('tabsList');
+  const links=[...list.querySelectorAll('.tab')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const bar=document.getElementById('bar'), tc=document.getElementById('tc');
+  const tcName=document.getElementById('tcName'), tcTime=document.getElementById('tcTime');
+  const tcOpen=document.getElementById('tcOpen'), cover=document.querySelector('.cover');
+  const RUNTIME=12*60, FPS=24;
 
-function setSheet(open){
-  sheet.classList.toggle('open',open);
-  burg.classList.toggle('x',open);
-  document.body.classList.toggle('lock',open);
-  burg.setAttribute('aria-expanded',String(open));
-  sheet.setAttribute('aria-hidden',String(!open));
-  /* keep the panel out of the tab order entirely while closed */
-  sheetLinks.forEach(a=>a.tabIndex=open?0:-1);
-  if(open)sheetLinks[0].focus();
-  else burg.focus();
-}
-setSheet(false);
+  new IntersectionObserver(([e])=>{
+    tabs.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top<0);
+  }).observe(document.getElementById('tabsSentinel'));
 
-burg.addEventListener('click',()=>setSheet(!sheet.classList.contains('open')));
-sheetLinks.forEach(a=>a.addEventListener('click',()=>setSheet(false)));
+  let current=null, ticking=false;
+  const pad=n=>String(n).padStart(2,'0');
+  function update(){
+    ticking=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const f=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    bar.style.width=(f*100)+'%';
 
-document.addEventListener('keydown',e=>{
-  if(!sheet.classList.contains('open'))return;
-  if(e.key==='Escape'){e.preventDefault();setSheet(false);return}
-  if(e.key!=='Tab')return;
-  /* trap: cycle focus between the close button and the last link */
-  const focusables=[burg,...sheetLinks];
-  const i=focusables.indexOf(document.activeElement);
-  if(i===-1)return;
-  const next=e.shiftKey?(i-1+focusables.length)%focusables.length:(i+1)%focusables.length;
-  e.preventDefault();
-  focusables[next].focus();
-});
+    /* active chapter: the last one whose top has passed 42% of the viewport */
+    let active=null;
+    for(const s of secs) if(s.getBoundingClientRect().top<=innerHeight*0.42) active=s;
+    if(active!==current){
+      current=active;
+      links.forEach(a=>{
+        const on=active && a.getAttribute('href')==='#'+active.id;
+        a.classList.toggle('on',!!on);
+        on ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current');
+        if(on && list.scrollWidth>list.clientWidth)
+          list.scrollTo({left:a.offsetLeft-list.clientWidth/2+a.offsetWidth/2,behavior:REDUCED?'auto':'smooth'});
+      });
+    }
+    const frames=Math.floor(f*RUNTIME*FPS), secsT=Math.floor(frames/FPS);
+    tcTime.textContent=`${pad(Math.floor(secsT/3600))}:${pad(Math.floor(secsT/60)%60)}:${pad(secsT%60)}:${pad(frames%FPS)}`;
+    const lnk=active && links.find(a=>a.getAttribute('href')==='#'+active.id);
+    tcName.textContent = lnk ? lnk.textContent : tcOpen.textContent;
+    tc.classList.toggle('on', scrollY > cover.offsetHeight*0.55);
+  }
+  const onScroll=()=>{ if(!ticking){ticking=true;requestAnimationFrame(update)} };
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll,{passive:true});
+  document.addEventListener('i18n:change',onScroll);
+  update();
+})();
+
+/* ── Manifesto: words light up as you read ──────────────────────────────
+   Split by WORDS only — splitting Vietnamese by characters detaches the
+   marks from their base letters. Inline <em> is preserved. Re-split whenever
+   the language changes, since i18n replaces the text wholesale. */
+(function(){
+  const q=document.getElementById('mfq'); if(!q)return;
+  let words=[];
+  function split(){
+    const walk=node=>{
+      for(const ch of [...node.childNodes]){
+        if(ch.nodeType===3){
+          const frag=document.createDocumentFragment();
+          for(const part of ch.textContent.split(/(\s+)/)){
+            if(!part) continue;
+            if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); continue }
+            const s=document.createElement('span'); s.className='w'; s.textContent=part; frag.appendChild(s);
+          }
+          ch.replaceWith(frag);
+        } else if(ch.nodeType===1) walk(ch);
+      }
+    };
+    walk(q); words=[...q.querySelectorAll('.w')]; paint();
+  }
+  function paint(){
+    if(REDUCED){ words.forEach(w=>w.classList.add('lit')); return }
+    const r=q.getBoundingClientRect(), a=innerHeight*0.86, b=innerHeight*0.32;
+    const p=Math.min(1,Math.max(0,(a-r.top)/((a-b)+r.height*0.35)));
+    const n=Math.round(p*words.length);
+    words.forEach((w,i)=>w.classList.toggle('lit',i<n));
+  }
+  let ticking=false;
+  addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;paint()})} },{passive:true});
+  document.addEventListener('i18n:change',split);
+  split();
+})();
 
 /* ── Reveal ── */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}
 }),{threshold:.12,rootMargin:'0px 0px -60px 0px'});
-document.querySelectorAll('.fade,.stag').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
-
-/* ── Active nav ── */
-const links=[...document.querySelectorAll('.hd-nav a')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
-}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+document.querySelectorAll('.fade,.stag').forEach(el=>io.observe(el));
 
 /* ── Smooth scroll (Lenis, self-hosted) ──────────────────────────────────
    Vendored rather than hand-rolled: intercepting the wheel is easy to get
    wrong in ways that break keyboard paging, scrollbar dragging and INP.
-
-   Deliberately NOT enabled for reduced-motion or touch — phones already have
-   momentum scrolling, and overriding it there costs responsiveness for nothing. */
-const useLenis = !matchMedia('(prefers-reduced-motion: reduce)').matches
-              && matchMedia('(hover:hover) and (pointer:fine)').matches;
-
+   Not enabled for reduced-motion or touch — phones already have momentum. */
+const useLenis = !REDUCED && matchMedia('(hover:hover) and (pointer:fine)').matches;
 let lenis=null;
 if(useLenis){
   const { default: Lenis } = await import('./vendor/lenis.mjs');
@@ -170,27 +176,19 @@ if(useLenis){
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf) };
   requestAnimationFrame(raf);
   /* No bridge to a synthetic native 'scroll' here: Lenis scrolls the real
-     window (it is not a virtual scroll), so native scroll events already fire
-     and the scroll-linked drivers pick them up. Re-dispatching one from inside
-     Lenis's own scroll callback re-entered Lenis and overflowed the stack. */
+     window, so native scroll events already fire. Re-dispatching one from
+     inside Lenis's own scroll callback re-entered Lenis and overflowed the stack. */
 }
-
+const OFFSET=-(document.getElementById('tabs').offsetHeight+14);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{
   const t=document.querySelector(a.getAttribute('href'));
   if(!t)return;
   ev.preventDefault();
-  if(lenis) lenis.scrollTo(t,{offset:-70});
-  else window.scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});
-  /* keep the keyboard with the reader: move focus to the section landed on */
+  if(lenis) lenis.scrollTo(t,{offset:t.id==='top'?0:OFFSET});
+  else window.scrollTo({top:t.getBoundingClientRect().top+scrollY+(t.id==='top'?0:OFFSET),behavior:REDUCED?'auto':'smooth'});
+  /* keep the keyboard with the reader: move focus to the chapter landed on */
   t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});
 }));
-
-/* Never let a smooth-scroll animation swallow a menu interaction. */
-if(lenis){
-  const sheetEl=document.getElementById('sheet');
-  new MutationObserver(()=>sheetEl.classList.contains('open')?lenis.stop():lenis.start())
-    .observe(sheetEl,{attributes:true,attributeFilter:['class']});
-}
 
 /* ── Scroll-linked progress (motion level L2) ─────────────────────────────
    Unlike the one-shot reveal observer, this tracks position continuously so

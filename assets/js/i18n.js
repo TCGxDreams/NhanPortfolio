@@ -11,18 +11,27 @@
 
 const VI = {
   'skip': 'Tới nội dung chính',
+  'ch': 'Chương',
+  'hud.frame': 'Khung 00', 'hud.loc': 'TP. Hồ Chí Minh', 'hud.reel': 'Hồ sơ trong bảy chương',
+  'p.role': 'Nhà nghiên cứu AI',
+  'p.tag': 'Cấu trúc ở mọi thang bậc — phân tử, vũ trụ, và giờ là hàng không vũ trụ.',
+  'p.contact': 'Liên hệ', 'p.papers': 'Công bố',
+  'mf.kick': 'Câu hỏi phía sau mọi bài báo',
+  'mf.q': 'Khi một mô hình báo cáo một con số ấn tượng, <em>điều gì thực sự tạo ra nó?</em>',
+  'mf.by': 'Mỗi bài báo đi kèm một kết quả cạnh tranh và một cuộc kiểm chứng xem kết quả ấy đến từ đâu.',
+  'in.eye': 'Hồ sơ', 'in.h': 'Giới thiệu', 'in.stamp': 'Sẵn sàng hợp tác nghiên cứu',
+  'in.f1': 'Sinh viên · <b>Học viện Hàng không Việt Nam</b>',
+  'in.f2': 'Cựu học sinh · <b>PTNK</b>, chuyên Sinh',
+  'in.f3': '<b>3</b> bài báo · <b>4</b> giải thưởng · <b>4</b> dự án',
+  'in.f4': 'TP. Hồ Chí Minh, Việt Nam',
+  'f.cr': 'Biên kịch, đạo diễn &amp; nghiên cứu bởi',
+  'tc.open': 'Mở đầu',
+
 
   'nav.research': 'Nghiên cứu', 'nav.awards': 'Giải thưởng', 'nav.projects': 'Dự án',
   'nav.skills': 'Kỹ năng', 'nav.career': 'Sự nghiệp', 'nav.education': 'Học vấn',
   'nav.contact': 'Liên hệ',
-  'sheet.research': 'Nghiên cứu', 'sheet.awards': 'Giải thưởng', 'sheet.projects': 'Dự án',
-  'sheet.skills': 'Kỹ năng', 'sheet.career': 'Sự nghiệp', 'sheet.education': 'Học vấn',
-  'sheet.contact': 'Liên hệ',
-
-  'hero.kicker': 'Hồ sơ — Thành phố Hồ Chí Minh',
   'hero.lede': 'Nhà nghiên cứu AI làm việc với <b>cấu trúc ở mọi thang bậc</b> — từ <b>vị trí gắn kết protein–ligand</b> đến <b>cấu trúc quy mô lớn của vũ trụ</b> — theo hướng nhẹ và ưu tiên diễn giải. Nay mang lăng kính đó vào <b>hàng không vũ trụ</b>.',
-  'hero.scroll': 'Cuộn để khám phá',
-  'btn.research': 'Nghiên cứu', 'btn.contact': 'Liên hệ',
 
   's1.title': 'Nghiên cứu &amp; <em>Công bố</em>',
   's1.lead': 'Ba công trình độc lập, 2025–2026. Một xây dựng mô hình nhẹ cho khám phá thuốc; hai bài còn lại truy vấn xem một mạng nơ-ron thực sự đã học được gì về một hệ vật lý.',
@@ -164,7 +173,7 @@ const VI = {
   'cta.h': 'Cùng kiến tạo <em>tương lai của AI</em> cho khoa học',
   'cta.p': 'Sẵn sàng hợp tác nghiên cứu, nhận cố vấn và đón nhận cơ hội trong lĩnh vực tin sinh học &amp; AI.',
 
-  'f.role': 'Nhà nghiên cứu AI · Tin sinh học &amp; Khám phá thuốc bằng máy tính',
+  'f.role': 'Nhà nghiên cứu AI · Tin sinh học · Vũ trụ học · Hàng không vũ trụ',
   'f.copy': '© 2026 — Thành phố Hồ Chí Minh'
 };
 
@@ -178,8 +187,7 @@ const META = {
 export function initI18n(){
   const nodes = [...document.querySelectorAll('[data-i18n]')];
   const EN = new Map(nodes.map(n => [n.dataset.i18n, n.innerHTML]));
-
-  const btn = document.getElementById('langbtn');
+  const pills = [...document.querySelectorAll('.langpill [data-lang]')];
   let lang = new URLSearchParams(location.search).get('lang') === 'vi' ? 'vi' : 'en';
 
   function apply(next){
@@ -191,20 +199,20 @@ export function initI18n(){
     }
     document.documentElement.lang = next;
     document.title = META[next].title;
-    if(btn){
-      btn.textContent = META[next].toggle;
-      btn.setAttribute('aria-label', META[next].label);
-    }
+    pills.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
     const url = new URL(location.href);
     next === 'vi' ? url.searchParams.set('lang', 'vi') : url.searchParams.delete('lang');
     history.replaceState(null, '', url);
+    /* text was just replaced wholesale; anything that decorated it (the
+       manifesto's per-word spans) re-runs on this */
+    document.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang: next } }));
   }
 
   apply(lang);
-  btn?.addEventListener('click', () => apply(lang === 'en' ? 'vi' : 'en'));
+  pills.forEach(b => b.addEventListener('click', () => { if(b.dataset.lang !== lang) apply(b.dataset.lang) }));
 
   /* Report anything the table forgot, so gaps surface during development
      instead of silently rendering English inside a Vietnamese page. */
   const missing = nodes.map(n => n.dataset.i18n).filter(k => !(k in VI));
-  if(missing.length) console.warn('[i18n] no Vietnamese for:', missing);
+  if(missing.length) console.warn('[i18n] no Vietnamese for:', [...new Set(missing)]);
 }

@@ -5,19 +5,22 @@ intersection of deep learning and molecular biology — lightweight Graph Neural
 Networks for protein–ligand binding site prediction, plus machine-learning
 interpretability in physics.
 
-Single-page, bilingual (EN / VI), light + dark, and fully static —
+Styled as a *Dune*-inspired film dossier: an Arrakis dusk cover, profile header
+and sticky chapter tabs over a long cinematic scroll. Single-page, bilingual
+(EN / VI), night + paper themes, and fully static —
 **no build step**. Open `index.html` and it runs.
 
 ## Highlights
 
-- **Live molecular-graph hero** — a canvas graph where the cursor acts as a
-  ligand, lighting up the nodes it passes; on load the nodes converge into the
-  Argentina/PTNK *Sol de Mayo* emblem before dispersing into the background.
+- **Arrakis cover** — a canvas desert at dusk: a molecular graph drawn as
+  constellations (the cursor acts as a ligand, lighting nodes it passes), two
+  moons, a setting sun, parallax dunes and a passing ornithopter. On load the
+  stars converge into the generative *Sol de Mayo* sigil, then disperse.
 - **Bilingual EN ⇄ VI** — one toggle, state kept in the URL (`?lang=vi`), no
   `localStorage`. English lives in the markup; only Vietnamese is tabled, so the
   two can never drift.
-- **Light / dark themes** — resolved before first paint (no flash), celeste +
-  navy + Sol-de-Mayo gold in both.
+- **Night / paper themes** — Arrakis night by default, `?theme=light` for a
+  parchment edition; resolved before first paint (no flash).
 - **Scroll-linked motion** — an animated GNN pipeline diagram and drawn-in
   timelines, plus self-hosted [Lenis](https://github.com/darkroomengineering/lenis)
   smooth scroll (desktop only; off for touch and reduced-motion).
@@ -41,7 +44,7 @@ assets/
     emblem.js         # generative Sol de Mayo emblem
     i18n.js           # Vietnamese translation table
     vendor/lenis.mjs  # smooth scroll (self-hosted)
-  fonts/              # Be Vietnam Pro + Fraunces, subset to woff2
+  fonts/              # Be Vietnam Pro + Cormorant, subset to woff2
 favicon.svg  og.png  robots.txt  sitemap.xml
 ```
 
@@ -63,7 +66,7 @@ Static hosting — **GitHub Pages** or **Vercel**. Before launch, replace the
 ## Credits
 
 - Type: [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) ·
-  [Fraunces](https://fonts.google.com/specimen/Fraunces)
+  [Cormorant](https://fonts.google.com/specimen/Cormorant) (both with Vietnamese subsets)
 - Smooth scroll: [Lenis](https://github.com/darkroomengineering/lenis)
 
 ## License

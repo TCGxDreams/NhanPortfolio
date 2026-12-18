@@ -7,7 +7,7 @@
  * @param {SVGElement} el   target <svg viewBox="0 0 120 120">
  * @param {object}     opt  a = ray colour, b = spoke/ring colour, w = stroke width
  */
-export function sun(el,{a='#b8912f',b='#6ba7dd',w=1.5,orbit=false}={}){
+export function sun(el,{a='#D99A4E',b='#E9D9BC',w=1.5,orbit=false}={}){
   if(!el)return;const cx=60,cy=60,N=28;let s='';
   /* An optional tilted orbit reads two ways at once — a planet's path around
      the sun (aerospace) and an electron's around a nucleus (the molecular work).
@@ -69,8 +69,10 @@ export function sunPoints(cx, cy, scale, N = 28){
 
 /** Paint every emblem on the page. */
 export function initEmblems(){
-  sun(document.getElementById('sunA'),{a:'#e8dcbc',b:'#6ba7dd',w:2,orbit:true});   // loader
-  sun(document.getElementById('sunB'),{w:4});                                       // header — tiny, kept clean
-  sun(document.getElementById('sunC'),{orbit:true});                                // hero
-  sun(document.getElementById('sunD'),{a:'#e8dcbc',b:'#6ba7dd',w:2,orbit:true});    // contact
+  /* Arrakis palette: spice-gold pointed rays, cream spokes and rings. The sun
+     of the emblem is the setting sun of the cover — the same mark, in sand. */
+  sun(document.getElementById('sunA'),{a:'#E0A35A',b:'#EFE2CB',w:2,orbit:true});   // loader
+  sun(document.getElementById('sunB'),{a:'#E0A35A',b:'#C9A06E',w:4});              // tab-bar mark — tiny, kept clean
+  sun(document.getElementById('sunC'),{a:'#E0A35A',b:'#EFE2CB',w:1.6,orbit:true}); // profile sigil
+  sun(document.getElementById('sunD'),{a:'#F0A04B',b:'#EFE2CB',w:2,orbit:true});   // finale
 }

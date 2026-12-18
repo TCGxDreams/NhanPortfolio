@@ -5,57 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — Nguyễn Vũ Trọng Nhân</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fafbfd">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c0907">
+<meta name="color-scheme" content="dark light">
 <script>
-/* same pre-paint theme resolution as the main page */
+/* same pre-paint theme resolution as the main page: Arrakis night unless ?theme=light */
 (function(){var d=document.documentElement;d.classList.remove('no-js');
  var q=new URLSearchParams(location.search).get('theme');
- d.dataset.theme=(q?q==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';})();
+ d.dataset.theme=(q==='light')?'light':'dark';})();
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/main.css?v=5">
+<link rel="stylesheet" href="assets/css/main.css?v=22">
 <style>
-.nf{min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px var(--pad)}
-.nf-in{max-width:560px}
-.nf svg{width:120px;height:120px;margin:0 auto 34px;display:block;animation:nf-spin 60s linear infinite}
+.nf{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 24px;
+  background:radial-gradient(120% 70% at 50% 100%,rgba(224,122,46,.16),transparent 60%),var(--bg);overflow:hidden}
+.nf-in{position:relative;z-index:2;max-width:560px}
+.nf svg.sig{width:112px;height:112px;margin:0 auto 30px;display:block;animation:nf-spin 80s linear infinite}
 @keyframes nf-spin{to{transform:rotate(360deg)}}
-.nf .code{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(4rem,16vw,8rem);
-  line-height:.9;letter-spacing:-.03em;
-  background:linear-gradient(96deg,var(--celeste-deep) 0%,var(--celeste) 60%,var(--gold) 120%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
-.nf h1{font-weight:700;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:-.025em;margin-bottom:14px}
-.nf p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:36px}
-.nf .home{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-  font-size:.78rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
-  padding:15px 30px;border-radius:100px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);
-  transition:.35s var(--ease)}
-.nf .home:hover{background:var(--celeste-deep);border-color:var(--celeste-deep);color:#fff}
-@media(prefers-reduced-motion:reduce){.nf svg{animation:none}}
+.nf .hud-k{font-size:.66rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--spice);margin-bottom:14px}
+.nf .code{font-family:var(--disp);font-weight:600;font-size:clamp(4.2rem,15vw,8rem);line-height:1;
+  letter-spacing:.08em;color:var(--ink);margin-bottom:8px;font-variant-numeric:lining-nums}
+.nf h1{font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(1.4rem,3.4vw,2rem);
+  color:var(--spice-2);margin-bottom:14px;line-height:1.25}
+.nf p{color:var(--ink-2);font-size:1rem;margin-bottom:34px;line-height:1.6}
+.nf .dunes{position:absolute;left:0;right:0;bottom:0;width:100%;height:28vh;z-index:1}
+@media(prefers-reduced-motion:reduce){.nf svg.sig{animation:none}}
 </style>
 </head>
 <body>
 <main class="nf">
   <div class="nf-in">
-    <svg viewBox="0 0 120 120" id="nfsun" aria-hidden="true" focusable="false"></svg>
-    <div class="code" data-i18n="nf.code">404</div>
-    <h1 data-i18n="nf.h">This page drifted out of the lattice</h1>
+    <svg class="sig" viewBox="0 0 120 120" id="nfsun" aria-hidden="true" focusable="false"></svg>
+    <div class="hud-k" data-i18n="nf.k">Frame lost · coordinates unknown</div>
+    <div class="code">404</div>
+    <h1 data-i18n="nf.h">This page was swallowed by the sand</h1>
     <p data-i18n="nf.p">The link may be broken, or the page may have moved. Let's get you back to the start.</p>
-    <a class="home" href="index.html"><span data-i18n="nf.home">Back to home</span> →</a>
+    <a class="btn btn-spice" href="index.html"><span data-i18n="nf.home">Back to home</span> →</a>
   </div>
+  <svg class="dunes" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 150 C260 90 470 190 760 130 S1210 70 1440 120 V300 H0Z" fill="#3a2516" opacity=".55"/>
+    <path d="M0 210 C300 160 520 240 820 190 S1250 150 1440 190 V300 H0Z" fill="#24170e" opacity=".85"/>
+    <path d="M0 260 C320 230 640 280 960 250 S1300 240 1440 255 V300 H0Z" fill="#140d08"/>
+  </svg>
 </main>
 <script type="module">
-import { sun } from './assets/js/emblem.js?v=5';
-sun(document.getElementById('nfsun'), { w: 2, orbit: true });
+import { sun } from './assets/js/emblem.js?v=22';
+sun(document.getElementById('nfsun'), { a:'#E0A35A', b:'#EFE2CB', w: 1.6, orbit: true });
 /* tiny inline i18n: this page has too little text to justify loading the full table */
 const VI = {
-  'nf.h': 'Trang này đã trôi khỏi mạng lưới',
+  'nf.k': 'Mất khung hình · không rõ toạ độ',
+  'nf.h': 'Trang này đã bị cát vùi mất',
   'nf.p': 'Liên kết có thể đã hỏng, hoặc trang đã được chuyển đi. Hãy quay lại từ đầu nhé.',
   'nf.home': 'Về trang chủ'
 };
 if(new URLSearchParams(location.search).get('lang') === 'vi'){
   document.documentElement.lang = 'vi';
-  document.title = '404 — Nguyễn Vũ Trọng Nhân';
   for(const el of document.querySelectorAll('[data-i18n]')){
     const v = VI[el.dataset.i18n]; if(v) el.textContent = v;
   }
